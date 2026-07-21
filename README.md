@@ -1,4 +1,4 @@
-﻿# SMF Volunteer App — ระบบจัดการอาสาสมัคร มูลนิธิ Mai Khao
+﻿# SMF Volunteer App — ระบบจัดการอาสาสมัคร มูลนิธิไม้ขาวยั่งยืน
 
 **Production:** https://smfvolunteers-th.web.app/
 
