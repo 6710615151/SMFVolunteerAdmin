@@ -1,0 +1,74 @@
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#001f84">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icons/icon.svg">
+<main class="home-page">
+  <div class="topbar">
+    <div class="brand"><i></i>SMF ADMIN</div>
+    <button id="installBtn" class="install-btn" style="display:none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Install App
+    </button>
+  </div>
+  <div class="home-hero"><span class="home-eyebrow">SUSTAINABLE MAIKHAO FOUNDATION</span>
+    <h1>Volunteer Admin <span>Overview</span></h1>
+  </div>
+  <div id="notice" class="notice"></div>
+  <section class="metrics">
+    <article class="metric">
+      <div class="metric-label">Users</div>
+      <div class="metric-value" id="userCount">—</div>
+      <div class="metric-detail" id="userDetail">Loading data</div>
+    </article>
+    <article class="metric orange">
+      <div class="metric-label">Volunteer groups</div>
+      <div class="metric-value" id="groupCount">—</div>
+      <div class="metric-detail" id="groupDetail">Loading data</div>
+    </article>
+    <article class="metric">
+      <div class="metric-label">Upcoming groups</div>
+      <div class="metric-value" id="upcomingCount">—</div>
+      <div class="metric-detail">Ready to coordinate</div>
+    </article>
+    <article class="metric red">
+      <div class="metric-label">Community events</div>
+      <div class="metric-value" id="eventCount">—</div>
+      <div class="metric-detail" id="eventDetail">Loading data</div>
+    </article>
+  </section>
+  <section class="spotlight">
+    <article class="spotlight-card spotlight-card--live">
+      <div class="spotlight-tag spotlight-tag--live">
+        <span class="pulse-dot"></span> ONGOING NOW <span class="spotlight-count" id="ongoingBadgeCount">0</span>
+      </div>
+      <div id="ongoingGroupsList">
+        <div class="empty empty--flush">No groups meeting today.</div>
+      </div>
+    </article>
+
+    <article class="spotlight-card spotlight-card--next">
+      <div class="spotlight-tag spotlight-tag--next">NEXT UPCOMING GROUP</div>
+      <div id="nextGroupCard">
+        <div class="empty empty--flush">No upcoming groups scheduled.</div>
+      </div>
+    </article>
+  </section>
+  <section class="grid grid--single">
+    <article class="panel">
+      <div class="panel-head">
+        <h2>Upcoming activity</h2><a class="view-all" href="#"></a>
+      </div>
+      <div id="eventsList">
+        <div class="empty">to view activity.</div>
+      </div>
+    </article>
+  </section>
+</main>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('../service-worker.js');
+        });
+    }
+</script>

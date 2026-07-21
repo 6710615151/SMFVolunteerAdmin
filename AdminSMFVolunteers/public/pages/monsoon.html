@@ -1,0 +1,51 @@
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#001f84">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icons/icon.svg">
+<div class="beach-page">
+  <div id="beach-page">
+    <div class="role-orb beach-orb-1"></div>
+    <div class="role-orb beach-orb-2"></div>
+
+    <main class="main-content">
+      <header class="market-header">
+        <div>
+          <h1>MONSOON <span>CARETAKER</span></h1>
+          <p class="sub">Manage weekly monsoon caretaker schedule : drag locations into morning or afternoon slots for each day.</p>
+        </div>
+      </header>
+
+      <div class="beach-layout">
+
+        <aside class="beach-bank">
+          <h2>Location bank</h2>
+          <p class="beach-bank-hint">Drag a chip onto any day/session. Locations can be reused as many times as you like.</p>
+
+          <div class="beach-add">
+            <input id="beachLocationInput" type="text" maxlength="120" placeholder="Add a new location&#8230;" />
+            <button type="button" id="beachAddLocationBtn">+ Add</button>
+          </div>
+
+          <input id="beachSearchInput" class="beach-search" type="search" placeholder="Search locations&#8230;" />
+
+          <div class="beach-bank-list" id="beachBankList">
+            <p class="beach-loading">Loading locations . . . </p>
+          </div>
+        </aside>
+
+        <section class="beach-grid-wrap">
+          <div class="beach-grid" id="beachGrid"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('../service-worker.js');
+        });
+    }
+</script>

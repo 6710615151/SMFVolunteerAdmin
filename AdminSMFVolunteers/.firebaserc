@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "default": "admin-smf-volunteers",
+    "yes": "admin-smf-volunteers",
+    "staging": "admin-smf-volunteers"
+  },
+  "targets": {},
+  "etags": {}
+}

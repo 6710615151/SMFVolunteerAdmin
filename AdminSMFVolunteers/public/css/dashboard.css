@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* The reset above zeroes out the UA "margin: auto" centering that
+   native <dialog> elements rely on when opened with showModal(),
+   which left every modal pinned to the top-left corner. Restore it
+   globally so all dialogs (role, group content, tutorial/quiz/todo…)
+   center correctly again. */
+dialog {
+  margin: auto;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--c-bg);
+  color: #000000;
+  height: 100vh;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+}
+
+.orb-1 {
+  width: 200px;
+  height: 200px;
+  background: var(--c-green-500);
+  top: 10%;
+  left: 10%;
+}
+
+.orb-2 {
+  width: 250px;
+  height: 250px;
+  background: var(--c-green-700);
+  top: 60%;
+  left: 5%;
+}
+
+.orb-3 {
+  width: 180px;
+  height: 180px;
+  background: var(--c-blue-500);
+  top: 20%;
+  right: 10%;
+}
+
+.orb-4 {
+  width: 220px;
+  height: 220px;
+  background: var(--c-sky-500);
+  bottom: 10%;
+  right: 5%;
+}
+
+.orb {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.main-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   NAVBAR — left untouched per request
+   ========================================================= */
+
+.nav {
+  width: 330px;
+  height: 100vh;
+  background: rgb(255, 255, 255);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: first baseline;
+
+  padding: 24px 20px;
+}
+
+.nav__logo {
+  font-family: 'Cormorant Garamond', serif;
+  margin-bottom: 40px;
+}
+
+.nav__logo-mark {
+  display: block;
+  width: 20;
+  height: 10;
+  opacity: 0.9;
+}
+
+.nav__logo-text {
+  font-size: 20px;
+  font-weight: 600;
+  color: #174602;
+  margin-left: 6%;
+}
+
+.nav__links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.icon {
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.nav__link {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: rgba(0, 0, 0, 0.7);
+  transition: 0.25s;
+  font-size: 17px;
+  letter-spacing: 0.5px;
+}
+
+.nav__link.active {
+  background: linear-gradient(135deg, #063d04, #7bf53ebc);
+  color: #fff;
+}
+
+.nav__burger {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    transition: 0.3s;
+    z-index: 100;
+  }
+
+  .nav.open {
+    left: 0;
+  }
+
+  .nav__burger {
+    display: block;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 200;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  .nav__burger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    margin: 5px 0;
+  }
+}
+
+img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Signed-in user badge ─────────────────────────── */
+.nav__user {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: -40px 0 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(0, 31, 132, 0.06);
+}
+
+.nav__user-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #063d04, #7bf53ebc);
+  color: #fff;
+  font-weight: 700;
+}
+
+.nav__user-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav__user-info strong {
+  font-size: 13px;
+  color: #16152f;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.nav__user-info small {
+  font-size: 11px;
+  color: #087e57;
+}
+
+.nav__signout {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #999;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  line-height: 1;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav__signout-label {
+  font-size: 12px;
+}
+
+.nav__links-spacer {
+  flex: 1;
+}
+
+.nav__version {
+  padding: 8px 16px;
+  font-size: 11px;
+  color: var(--color-caption, #94a3b8);
+  text-align: center;
+  border-top: 1px solid var(--color-border, rgba(255,255,255,0.08));
+  margin-top: 4px;
+}
+
+.nav__links {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+
+.nav {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.nav__link--logout {
+  color: #b4242a;
+}
+
+/* =========================================================
+   END NAVBAR
+   ========================================================= */
+
+.canvas {
+  flex: 1;
+  height: 100vh;
+  position: relative;
+  overflow-y: auto;
+  background: var(--grad-page);
+}
+
+.canvas__content {
+  height: 100%;
+  min-height: 100%;
+  padding: 10px;
+}
+
+#canvasContent {
+  display: block;
+  height: 100%;
+  min-height: 100%;
+  width: 100%;
+}
+
+.canvas__loader {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #ffffff, var(--c-blue-50));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  color: var(--c-text);
+}
+
+.canvas__loader-inner {
+  text-align: center;
+}
+
+.canvas__loader-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  display: block;
+  margin-bottom: 10px;
+  color: var(--c-green-600);
+}
+
+.canvas__loader-text {
+  font-size: 14px;
+  opacity: 0.6;
+}
+
+/* ── Toast ──────────────────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #16324a;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  color: #fff;
+  transform: translateY(8px);
+  z-index: 999;
+  box-shadow: 0 12px 30px rgba(15, 40, 60, 0.25);
+}
+
+.toast.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.toast--success { background: var(--c-green-600); }
+.toast--error { background: var(--c-danger); }
+.toast--info { background: var(--c-blue-600); }
+
+@media (max-width: 768px) {
+  .canvas {
+    width: 100%;
+  }
+}
+
+/* ── Desktop / large screens: cap content width and center it ── */
+@media (min-width: 1100px) {
+  .canvas__content {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 1600px) {
+  .nav {
+    width: 360px;
+  }
+
+  .canvas__content {
+    max-width: 1500px;
+  }
+}

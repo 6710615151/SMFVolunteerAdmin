@@ -1,0 +1,153 @@
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#001f84">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icons/icon.svg">
+<div class="translation-page">
+  <div id="translation-page">
+    <div class="role-orb role-orb-1"></div>
+    <div class="role-orb role-orb-2"></div>
+    <div class="role-orb role-orb-3"></div>
+    <div class="role-orb role-orb-4"></div>
+
+    <main class="main-content">
+      <header class="market-header">
+        <div>
+          <h1>TRANSLATION <span>CENTER</span></h1>
+          <p class="sub">Manage multilingual content across all modules</p>
+        </div>
+        <div class="tx-header-actions">
+          <button type="button" class="secondary" id="txManageLangBtn">Manage Languages</button>
+          <button type="button" class="secondary" id="txAiTranslateBtn">
+            <span class="fi fi-ts-magic-wand"></span> AI Translate
+          </button>
+          <button type="button" class="primary" id="txScanBtn">
+            <span class="fi fi-ts-database"></span> Scan Database
+          </button>
+        </div>
+      </header>
+
+      <section class="stats stats--8" id="txStats" aria-label="Translation statistics">
+        <article class="stat tx-skeleton-stat"><div class="tx-skeleton tx-skeleton--stat"></div></article>
+        <article class="stat tx-skeleton-stat"><div class="tx-skeleton tx-skeleton--stat"></div></article>
+        <article class="stat tx-skeleton-stat"><div class="tx-skeleton tx-skeleton--stat"></div></article>
+        <article class="stat tx-skeleton-stat"><div class="tx-skeleton tx-skeleton--stat"></div></article>
+        <article class="stat tx-skeleton-stat"><div class="tx-skeleton tx-skeleton--stat"></div></article>
+        <article class="stat tx-skeleton-stat"><div class="tx-skeleton tx-skeleton--stat"></div></article>
+        <article class="stat tx-skeleton-stat"><div class="tx-skeleton tx-skeleton--stat"></div></article>
+        <article class="stat tx-skeleton-stat"><div class="tx-skeleton tx-skeleton--stat"></div></article>
+      </section>
+
+      <section class="tx-section">
+        <div class="tx-section-head">
+          <h2>Languages</h2>
+          <a href="./languages.html" class="tx-link">+ Add Language</a>
+        </div>
+        <div class="tx-lang-grid" id="txLangCards">
+          <div class="tx-skeleton tx-skeleton--card"></div>
+          <div class="tx-skeleton tx-skeleton--card"></div>
+        </div>
+      </section>
+
+      <section class="tx-section">
+        <div class="tx-section-head">
+          <h2>Category Progress</h2>
+          <select class="field tx-lang-select" id="txProgressLang"></select>
+        </div>
+        <div class="tx-category-progress" id="txCategoryProgress">
+          <div class="tx-skeleton tx-skeleton--bar"></div>
+          <div class="tx-skeleton tx-skeleton--bar"></div>
+          <div class="tx-skeleton tx-skeleton--bar"></div>
+        </div>
+      </section>
+
+      <section class="tx-activity-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Recent Translations</h2>
+          </div>
+          <div id="txRecentTranslations">
+            <div class="empty">Loading activity…</div>
+          </div>
+        </article>
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Recent Approvals</h2>
+          </div>
+          <div id="txRecentApprovals">
+            <div class="empty">Loading activity…</div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ── AI Auto-Translate Dialog ───────────────────────────────────────── -->
+<dialog id="txAiDialog" aria-labelledby="txAiDialogTitle">
+  <form id="txAiForm" method="dialog">
+    <div class="dialog-heading">
+      <div>
+        <span class="dialog-kicker">AI TRANSLATION</span>
+        <h2 id="txAiDialogTitle">
+          <span class="fi fi-ts-magic-wand"></span> AI Auto-Translate
+        </h2>
+      </div>
+      <button type="button" class="dialog-close" id="txAiClose" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="dialog-body">
+      <p class="tx-ai-sub">
+        Groq AI will translate all source strings into the selected languages and save them as <strong>Approved</strong>.
+      </p>
+
+      <!-- API Key status (read from appConfig.js — no manual input needed) -->
+      <div class="tx-ai-key-status" id="txAiKeyStatus">
+        Checking config…
+      </div>
+
+      <!-- Language selection -->
+      <label class="tx-ai-label">Target Languages</label>
+      <div class="tx-ai-lang-actions">
+        <button type="button" class="tx-ai-sel-all" id="txAiSelAll">Select all</button>
+        <button type="button" class="tx-ai-sel-all" id="txAiSelNone">Deselect all</button>
+      </div>
+      <div class="tx-ai-lang-list" id="txAiLangList">
+        <div class="empty">Loading languages…</div>
+      </div>
+
+      <!-- Options -->
+      <label class="tx-ai-option-label">
+        <input type="checkbox" id="txAiOverwrite" />
+        Overwrite existing translations
+      </label>
+
+      <!-- Error -->
+      <p class="tx-ai-error" id="txAiError" role="alert"></p>
+
+      <!-- Progress -->
+      <div class="tx-ai-progress" id="txAiProgress" hidden>
+        <div class="tx-ai-progress-bar-wrap">
+          <div class="tx-ai-progress-bar" id="txAiProgressBar"></div>
+        </div>
+        <p class="tx-ai-progress-msg" id="txAiProgressMsg">Starting…</p>
+        <div class="tx-ai-lang-results" id="txAiLangResults"></div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions" id="txAiFooter">
+      <button type="button" class="secondary" id="txAiCancel">Cancel</button>
+      <button type="submit" class="primary" id="txAiSubmit">
+        <span class="fi fi-ts-magic-wand"></span> Start Translating
+      </button>
+    </div>
+  </form>
+</dialog>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('../service-worker.js');
+        });
+    }
+</script>

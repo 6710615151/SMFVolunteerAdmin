@@ -1,0 +1,306 @@
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#001f84">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icons/icon.svg">
+<div class="manageRole-page">
+  <div id="manageRole-page">
+    <div class="role-orb role-orb-1"></div>
+    <div class="role-orb role-orb-2"></div>
+    <div class="role-orb role-orb-3"></div>
+    <div class="role-orb role-orb-4"></div>
+
+    <main class="main-content">
+      <header class="market-header">
+        <div>
+          <h1>ROLE <span>MANAGEMENT</span></h1>
+         <p class="sub">Create roles, then add tutorials, quiz, and a to-do list</p>
+        </div>
+
+        <button type="button" class="primary" id="createButton">
+          CREATE ROLE
+        </button>
+      </header>
+
+      <section class="stats" aria-label="Role statistics">
+        <article id="icon" class="stat">
+          <span class="fi fi-ts-role-play"></span>
+          <strong class="number" id="allCount">0</strong>
+          <span class="label">TOTAL ROLES</span>
+        </article>
+
+        <article class="stat ready">
+          <span id="icon" class="fi fi-ts-check-circle"></span>
+          <strong class="number" id="readyCount">0</strong>
+          <span class="label">READY</span>
+        </article>
+
+        <article class="stat not-ready">
+          <span id="icon" class="fi fi-ts-ban"></span>
+          <strong class="number" id="notReadyCount">0</strong>
+          <span class="label">NOT READY</span>
+        </article>
+      </section>
+
+      <section class="filters" aria-label="Filter roles">
+        <input class="field" id="search" type="search"
+          placeholder="Search roles..." autocomplete="off" />
+
+        <select class="field" id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="1">Ready</option>
+          <option value="0">Not ready</option>
+        </select>
+
+        <div class="total">
+          Total <b id="visibleCount">0</b> items
+        </div>
+      </section>
+
+      <section class="roles roles--bar" id="roles" aria-live="polite">
+        <p class="loading">Loading role boxes…</p>
+      </section>
+    </main>
+
+    <!-- ============ Create / edit role (basic info) ============ -->
+    <dialog id="roleDialog" aria-labelledby="roleDialogTitle">
+      <form id="roleForm">
+        <div class="dialog-heading">
+          <div>
+            <span class="dialog-kicker">ROLE MANAGEMENT</span>
+            <h2 id="roleDialogTitle">Create role</h2>
+          </div>
+          <button type="button" class="dialog-close" id="roleCloseBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="dialog-body">
+          <label for="name">Role name</label>
+          <input class="field" id="name" type="text" maxlength="80" required
+            placeholder="e.g. Product manager" />
+
+          <label for="description">
+            Description <small>(can edit later)</small>
+          </label>
+          <textarea class="field" id="description" maxlength="500"
+            placeholder="Describe this role"></textarea>
+
+          <label for="points">
+            Points <small>(earned when mission is completed)</small>
+          </label>
+          <input class="field" id="points" type="number" min="0" max="9999" step="1"
+            placeholder="e.g. 10" />
+
+          <p class="hint">A role becomes <b>Ready</b> automatically once it has at least one tutorial, one quiz question, and one to-do item.</p>
+
+          <p class="error" id="error" role="alert"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="secondary" id="cancel">Cancel</button>
+          <button type="submit" class="save">Save role</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ============ Role content editor (Session 1/2/3) ============ -->
+    <dialog id="roleContentDialog" aria-labelledby="contentDialogTitle">
+      <div class="content-dialog-inner">
+        <div class="dialog-heading">
+          <div>
+            <span class="dialog-kicker">ROLE CONTENT</span>
+            <h2 id="contentDialogTitle">Role name</h2>
+          </div>
+          <button type="button" class="dialog-close" id="closeContentDialog">&times;</button>
+        </div>
+
+        <div class="dialog-body">
+          <div class="wizard-tabs">
+            <button type="button" class="wizard-tab" data-session="tutorials">
+              <span class="wizard-tab-num">1</span> Tutorial
+            </button>
+            <button type="button" class="wizard-tab" data-session="quizzes">
+              <span class="wizard-tab-num">2</span> Quiz
+            </button>
+            <button type="button" class="wizard-tab" data-session="todos">
+              <span class="wizard-tab-num">3</span> To-do list
+            </button>
+          </div>
+
+          <!-- Session 1: Tutorials -->
+          <section class="wizard-step" data-session-panel="tutorials">
+            <div class="session-toolbar">
+              <p>Add as many tutorials as needed. Each has a picture, a name, and a description.</p>
+              <button type="button" class="primary small" id="addTutorialBtn">+ Add tutorial</button>
+            </div>
+            <div class="content-list" id="tutorialList"><p class="loading">No tutorials yet.</p></div>
+          </section>
+
+          <!-- Session 2: Quiz -->
+          <section class="wizard-step" data-session-panel="quizzes">
+            <div class="session-toolbar">
+              <p>Add as many yes/no quiz questions as needed, each with a picture and an answer.</p>
+              <button type="button" class="primary small" id="addQuizBtn">+ Add quiz question</button>
+            </div>
+            <div class="content-list" id="quizList"><p class="loading">No quiz questions yet.</p></div>
+          </section>
+
+          <!-- Session 3: To-do list -->
+          <section class="wizard-step" data-session-panel="todos">
+            <div class="session-toolbar">
+              <p>Add checklist items volunteers must complete for this role.</p>
+              <button type="button" class="primary small" id="addTodoBtn">+ Add to-do item</button>
+            </div>
+            <div class="content-list" id="todoList"><p class="loading">No to-do items yet.</p></div>
+          </section>
+
+          <div class="wizard-nav">
+            <button type="button" class="secondary" id="contentPrevBtn"><span class="fi fi-ts-angle-circle-left"></span> Previous session</button>
+            <span class="spacer"></span>
+            <button type="button" class="primary" id="contentNextBtn">Next session <span class="fi fi-ts-angle-circle-right"></span></button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ============ Add/edit tutorial (3-step) ============ -->
+    <dialog id="tutorialFormDialog" class="item-dialog">
+      <form id="tutorialForm">
+        <div class="dialog-heading">
+          <div>
+            <span class="dialog-kicker">TUTORIAL</span>
+            <h3 id="tutorialFormTitle">Add tutorial</h3>
+          </div>
+          <button type="button" class="dialog-close" id="tutorialCloseBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="dialog-body">
+          <div class="wizard-tabs mini">
+            <button type="button" class="wizard-tab" data-tstep="1"><span class="wizard-tab-num">1</span> Name</button>
+            <button type="button" class="wizard-tab" data-tstep="2"><span class="wizard-tab-num">2</span> Description</button>
+            <button type="button" class="wizard-tab" data-tstep="3"><span class="wizard-tab-num">3</span> Picture</button>
+          </div>
+
+          <div class="wizard-step" data-tpanel="1">
+            <label for="tutorialName">Tutorial name</label>
+            <input class="field" id="tutorialName" maxlength="140" required placeholder="e.g. How to sort waste" />
+          </div>
+
+          <div class="wizard-step" data-tpanel="2">
+            <label for="tutorialDescription">Description</label>
+            <textarea class="field" id="tutorialDescription" maxlength="1000" placeholder="Explain this tutorial step"></textarea>
+          </div>
+
+          <div class="wizard-step" data-tpanel="3">
+            <label>Picture</label>
+            <div class="dropzone" id="tutorialDropzone">
+              <span class="dz-icon" ><span class="fi fi-ts-add-image"></span></span>
+              <span class="dz-title">Drag & drop an image, or click to browse</span>
+              <span class="dz-hint">JPG, PNG, or WebP · up to 5MB</span>
+              <img id="tutorialPreview" class="dz-preview" alt="" hidden />
+            </div>
+            <input type="file" id="tutorialImageInput" accept="image/*" hidden />
+          </div>
+
+          <p class="error" id="tutorialError" role="alert"></p>
+        </div>
+
+        <div class="wizard-nav actions">
+          <button type="button" class="secondary" id="tutorialPrev"><span class="fi fi-ts-angle-circle-left"></span> Back</button>
+          <span class="spacer"></span>
+          <button type="button" class="secondary" id="tutorialCancel">Cancel</button>
+          <button type="button" class="primary" id="tutorialNext">Next<span class="fi fi-ts-angle-circle-right"></span></button>
+          <button type="submit" class="save" id="tutorialSave" hidden>Save tutorial</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ============ Add/edit quiz (3-step) ============ -->
+    <dialog id="quizFormDialog" class="item-dialog">
+      <form id="quizForm">
+        <div class="dialog-heading">
+          <div>
+            <span class="dialog-kicker">QUIZ</span>
+            <h3 id="quizFormTitle">Add quiz question</h3>
+          </div>
+          <button type="button" class="dialog-close" id="quizCloseBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="dialog-body">
+          <div class="wizard-tabs mini">
+            <button type="button" class="wizard-tab" data-qstep="1"><span class="wizard-tab-num">1</span> Question</button>
+            <button type="button" class="wizard-tab" data-qstep="2"><span class="wizard-tab-num">2</span> Answer</button>
+            <button type="button" class="wizard-tab" data-qstep="3"><span class="wizard-tab-num">3</span> Picture</button>
+          </div>
+
+          <div class="wizard-step" data-qpanel="1">
+            <label for="quizQuestion">Question</label>
+            <textarea class="field" id="quizQuestion" maxlength="400" required placeholder="e.g. Is this bottle recyclable?"></textarea>
+          </div>
+
+          <div class="wizard-step" data-qpanel="2">
+            <label>Correct answer</label>
+            <div class="yesno">
+              <button type="button" class="yesno-btn" data-answer="yes">Yes</button>
+              <button type="button" class="yesno-btn" data-answer="no">No</button>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-qpanel="3">
+            <label>Picture</label>
+            <div class="dropzone" id="quizDropzone">
+              <span class="dz-icon"><span class="fi fi-ts-add-image"></span></span>
+              <span class="dz-title">Drag & drop an image, or click to browse</span>
+              <span class="dz-hint">JPG, PNG, or WebP · up to 5MB</span>
+              <img id="quizPreview" class="dz-preview" alt="" hidden />
+            </div>
+            <input type="file" id="quizImageInput" accept="image/*" hidden />
+          </div>
+
+          <p class="error" id="quizError" role="alert"></p>
+        </div>
+
+        <div class="wizard-nav actions">
+          <button type="button" class="secondary" id="quizPrev"><span class="fi fi-ts-angle-circle-left"></span> Back</button>
+          <span class="spacer"></span>
+          <button type="button" class="secondary" id="quizCancel">Cancel</button>
+          <button type="button" class="primary" id="quizNext">Next <span class="fi fi-ts-angle-circle-right"></span></button>
+          <button type="submit" class="save" id="quizSave" hidden>Save question</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ============ Add/edit to-do item ============ -->
+    <dialog id="todoFormDialog" class="item-dialog">
+      <form id="todoForm">
+        <div class="dialog-heading">
+          <div>
+            <span class="dialog-kicker">TO-DO</span>
+            <h3 id="todoFormTitle">Add to-do item</h3>
+          </div>
+          <button type="button" class="dialog-close" id="todoCloseBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="dialog-body">
+          <label for="todoText">Checklist item</label>
+          <input class="field" id="todoText" maxlength="200" required placeholder="e.g. Bring gloves and a reusable bag" />
+
+          <p class="error" id="todoError" role="alert"></p>
+        </div>
+
+        <div class="wizard-nav actions">
+          <span class="spacer"></span>
+          <button type="button" class="secondary" id="todoCancel">Cancel</button>
+          <button type="submit" class="save">Save item</button>
+        </div>
+      </form>
+    </dialog>
+
+  </div>
+</div>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('../service-worker.js');
+        });
+    }
+</script>

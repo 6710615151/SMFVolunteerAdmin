@@ -1,0 +1,872 @@
+#manageRole-page {
+
+  position: relative;
+  height: 100%;
+  min-height: 700px;
+  background: var(--grad-page);
+
+}
+.manageRole-page {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-surface);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  color: var(--c-text);
+  font-family: "Segoe UI", sans-serif;
+  border-radius: 22px;
+}
+
+#manageRole-page h1 {
+  margin: 0;
+  color: var(--c-text);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 850;
+  letter-spacing: -0.05em;
+}
+
+#manageRole-page h1 span {
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#manageRole-page .mark {
+  width: 36px;
+  height: 10px;
+  margin: 15px 0 13px;
+  border-radius: 999px;
+  background: var(--grad-primary);
+}
+
+#manageRole-page .sub {
+  margin: 0;
+  color: var(--c-text-muted);
+}
+
+#manageRole-page .market-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+#manageRole-page .primary {
+  min-height: 49px;
+  padding: 0 27px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  background: var(--grad-primary);
+  box-shadow: 0 10px 23px rgba(34, 197, 94, 0.28);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#manageRole-page .stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+#manageRole-page .stat {
+  min-height: 120px;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  box-shadow: 0 8px 20px var(--c-shadow);
+}
+
+#manageRole-page .stat.ready {
+  background: var(--c-green-100);
+  border-color: var(--c-green-700);
+}
+
+#manageRole-page .stat.not-ready {
+  background: var(--c-danger-bg);
+  border-color: #752323;
+}
+
+#manageRole-page #icon,
+#manageRole-page .number,
+#manageRole-page .label {
+  display: block;
+}
+
+#manageRole-page #icon {
+  color: var(--c-green-600);
+  font-size: 1.6rem;
+}
+
+#manageRole-page .number {
+  margin-top: 10px;
+  color: var(--c-text);
+  font-size: 1.9rem;
+}
+
+#manageRole-page .label {
+  margin-top: 8px;
+  color: var(--c-text-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+#manageRole-page .filters {
+  display: grid;
+  grid-template-columns: 1fr 220px auto;
+  gap: 13px;
+  align-items: center;
+}
+
+#manageRole-page .field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 15px;
+  border: 1px solid var(--c-border);
+  border-radius: 13px;
+  color: var(--c-text);
+  background: var(--c-surface);
+  font: inherit;
+  outline: none;
+}
+
+#manageRole-page .total {
+  padding: 12px 18px;
+  border-radius: 999px;
+  color: var(--c-text-muted);
+  background: var(--c-surface-alt);
+  white-space: nowrap;
+}
+
+#manageRole-page .total b {
+  color: var(--c-blue-600);
+}
+
+/* ── Bar-style role list ───────────────────────────────────── */
+#manageRole-page .roles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 22px;
+  padding: 2px 4px 18px 2px;
+  overflow-y: auto;
+  align-content: start;
+}
+
+#manageRole-page .role,
+#manageRole-page .roles--bar .role {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  box-shadow: 0 8px 20px var(--c-shadow);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+#manageRole-page .role-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#manageRole-page .role-title {
+  margin: 0;
+  color: var(--c-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+#manageRole-page .role-body p {
+  margin: 0;
+  color: var(--c-text-muted);
+  line-height: 1.5;
+  font-size: 0.88rem;
+}
+
+#manageRole-page .role-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--c-border);
+  padding-top: 14px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#manageRole-page .role-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#manageRole-page .badge {
+  padding: 11px 10px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 800;
+}
+
+#manageRole-page .badge.ready {
+  color: var(--c-green-700);
+  background: var(--c-green-100);
+}
+
+#manageRole-page .badge.not-ready {
+  color: var(--c-danger-text);
+  background: var(--c-danger-bg);
+}
+
+#manageRole-page .edit {
+  border: 0;
+  color: var(--c-green-600);
+  background: transparent;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ── Shared dialog base ── */
+#roleDialog,
+#rankDialog,
+#roleContentDialog,
+.item-dialog {
+  width: min(500px, calc(100% - 28px));
+  max-height: 90vh;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--c-surface);
+  overflow: hidden;
+}
+
+#roleContentDialog {
+  width: min(760px, calc(100% - 28px));
+}
+
+.item-dialog {
+  width: min(520px, calc(100% - 28px));
+}
+
+#roleDialog[open],
+#rankDialog[open],
+#roleContentDialog[open],
+.item-dialog[open] {
+  animation: dialog-modal-in 0.18s ease-out;
+}
+
+@keyframes dialog-modal-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#roleDialog::backdrop,
+#rankDialog::backdrop,
+#roleContentDialog::backdrop,
+.item-dialog::backdrop {
+  background: rgba(15, 40, 35, 0.45);
+  backdrop-filter: blur(5px);
+}
+
+#roleDialog form,
+#rankDialog form,
+.item-dialog form {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  border-radius: 20px;
+}
+
+/* ── Dialog heading (shared) ── */
+#roleDialog .dialog-heading,
+#rankDialog .dialog-heading,
+#roleContentDialog .dialog-heading,
+.item-dialog .dialog-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 23px 28px 19px;
+  color: white;
+  background: var(--grad-primary);
+  border-radius: 20px 20px 0 0;
+}
+
+#roleDialog .dialog-heading h2,
+#rankDialog .dialog-heading h2,
+#roleContentDialog .dialog-heading h2,
+.item-dialog .dialog-heading h3 {
+  margin: 6px 0 0;
+  color: #fff;
+  font-size: 1.3rem;
+}
+
+#roleDialog .dialog-heading .dialog-kicker,
+#rankDialog .dialog-heading .dialog-kicker,
+#roleContentDialog .dialog-heading .dialog-kicker,
+.item-dialog .dialog-heading .dialog-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+/* ── Dialog close button ── */
+#roleDialog .dialog-close,
+#rankDialog .dialog-close,
+#roleContentDialog .dialog-close,
+.item-dialog .dialog-close {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 9px;
+  color: white;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ── Dialog body ── */
+#roleDialog .dialog-body,
+#rankDialog .dialog-body,
+#roleContentDialog .dialog-body,
+.item-dialog .dialog-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 8px 28px 18px;
+}
+
+/* ── Labels inside dialogs ── */
+#roleDialog label,
+#rankDialog label,
+#roleContentDialog label,
+.item-dialog label {
+  display: block;
+  margin: 15px 0 7px;
+  color: var(--c-text-muted);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+/* ── Textarea ── */
+#roleDialog textarea.field,
+#rankDialog textarea.field,
+.item-dialog textarea.field {
+  min-height: 105px;
+  padding-top: 12px;
+  resize: vertical;
+}
+
+/* ── Actions footer (shared) ── */
+#roleDialog .actions,
+#rankDialog .actions,
+#roleContentDialog .actions,
+.item-dialog .actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 28px;
+  border-top: 1px solid var(--c-border);
+  background: white;
+  margin-top: 0;
+}
+
+/* ── Dialog buttons ── */
+#roleDialog .secondary,
+#roleDialog .save,
+#rankDialog .secondary,
+#rankDialog .save,
+#roleContentDialog .secondary,
+#roleContentDialog .primary,
+.item-dialog .secondary,
+.item-dialog .save {
+  min-height: 42px;
+  padding: 0 19px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#roleDialog .secondary,
+#rankDialog .secondary,
+#roleContentDialog .secondary,
+.item-dialog .secondary {
+  border: 1px solid var(--c-border);
+  color: var(--c-text-muted);
+  background: var(--c-surface-alt);
+}
+
+#roleDialog .save,
+#rankDialog .save,
+.item-dialog .save {
+  border: 0;
+  color: white;
+  background: var(--grad-primary);
+}
+
+/* ── Fields inside dialogs ── */
+#roleDialog .field,
+#rankDialog .field,
+.item-dialog .field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  border: 1px solid var(--c-border);
+  border-radius: 11px;
+  color: var(--c-text);
+  background: var(--c-surface-alt);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#roleDialog .field:focus,
+#rankDialog .field:focus,
+.item-dialog .field:focus {
+  border-color: var(--c-green-500);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.16);
+}
+
+/* ── Multi-language inputs ── */
+.lang-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lang-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-input .field {
+  flex: 1;
+}
+
+.lang-badge {
+  flex: none;
+  width: 32px;
+  padding: 4px 0;
+  border-radius: 6px;
+  background: var(--c-green-100);
+  color: var(--c-green-700);
+  font-size: 0.6rem;
+  font-weight: 800;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+/* ── Rank-specific: dropzone, error ── */
+#rankDialog .dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 130px;
+  padding: 16px;
+  border: 2px dashed var(--c-border);
+  border-radius: 14px;
+  color: var(--c-text-soft);
+  background: var(--c-surface-alt);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+#rankDialog .dropzone:hover,
+#rankDialog .dropzone.dz-dragover {
+  border-color: var(--c-green-500);
+  background: var(--c-green-50);
+}
+
+#rankDialog .dropzone .dz-icon {
+  font-size: 1.6rem;
+  color: var(--c-green-600);
+}
+
+#rankDialog .dropzone .dz-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--c-text-muted);
+}
+
+#rankDialog .dropzone .dz-hint {
+  font-size: 0.72rem;
+  color: var(--c-text-soft);
+}
+
+#rankDialog .dropzone .dz-preview {
+  max-width: 100%;
+  max-height: 100px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+#rankDialog .error,
+#roleDialog .error,
+.item-dialog .error {
+  min-height: 18px;
+  margin: 9px 0 0;
+  color: var(--c-danger);
+  font-size: 0.8rem;
+}
+
+/* cleaned up old role-main */
+
+#manageRole-page .role-progress {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#manageRole-page .role-points {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--c-green-600);
+  margin-right: 12px;
+}
+
+#manageRole-page .role-progress span {
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: var(--c-surface-alt);
+  color: var(--c-text-muted);
+}
+
+#manageRole-page .role-progress span.done {
+  background: var(--c-green-100);
+  color: var(--c-green-700);
+}
+
+#manageRole-page .content-btn {
+  border: 1px solid var(--c-border);
+  background: var(--c-surface-alt);
+  color: var(--c-text-muted);
+  font: inherit;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+#manageRole-page .hint {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--c-blue-50);
+  color: var(--c-blue-700);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  #manageRole-page .stats,
+  #manageRole-page .filters {
+    grid-template-columns: 1fr;
+  }
+
+  #manageRole-page .market-header {
+      display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--c-border);
+  }
+
+  #manageRole-page .market-header {
+    flex-direction: column;
+  }
+
+  #manageRole-page .primary {
+    width: 100%;
+  
+  }
+
+  #manageRole-page .role,
+  #manageRole-page .roles--bar .role {
+    flex-wrap: wrap;
+  }
+}
+
+/* ==========================================================
+   Role content editor (Session 1/2/3) — big dialog
+   ========================================================== */
+#roleContentDialog .content-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  border-radius: 20px;
+}
+
+#roleContentDialog .session-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#roleContentDialog .session-toolbar p {
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: 0.82rem;
+}
+
+#manageRole-page .primary.small {
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+#roleContentDialog .content-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 60px;
+}
+
+.content-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.content-row.is-reorderable {
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: element;
+}
+
+.content-row.is-reorderable:active {
+  cursor: grabbing;
+}
+
+.content-row .row-drag {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 80px;
+  color: var(--c-text-soft);
+  font-size: 1rem;
+  letter-spacing: -2px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+.content-row .row-drag:active {
+  cursor: grabbing;
+}
+
+.content-row.dragging {
+  opacity: 0.5;
+  box-shadow: 0 8px 20px var(--c-shadow);
+}
+
+.content-row.drag-over-top {
+  border-top: 2px solid var(--c-green-500);
+}
+
+.content-row.drag-over-bottom {
+  border-bottom: 2px solid var(--c-green-500);
+}
+
+.content-row .row-no {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 80px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--c-green-100);
+  color: var(--c-green-700);
+  font-weight: 800;
+  font-size: 0.75rem;
+}
+
+.content-row img.row-thumb {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--c-surface-alt);
+}
+
+.content-row .row-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.content-row .row-body strong {
+  display: block;
+  color: var(--c-text);
+  font-size: 0.88rem;
+}
+
+.content-row .row-body span {
+  display: block;
+  overflow: hidden;
+  color: var(--c-text-soft);
+  font-size: 0.76rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.content-row .row-answer {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.content-row .row-answer.yes {
+  background: var(--c-green-100);
+  color: var(--c-green-700);
+}
+
+.content-row .row-answer.no {
+  background: var(--c-danger-bg);
+  color: var(--c-danger-text);
+}
+
+.content-row .row-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.content-row .row-actions button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: var(--c-green-600);
+}
+
+.content-row .row-actions button.danger {
+  color: var(--c-danger);
+}
+
+/* ── Item add/edit dialogs (tutorial / quiz / to-do) ───────── */
+
+.wizard-tabs.mini .wizard-tab {
+  font-size: 0.68rem;
+  padding: 8px 6px;
+}
+
+.yesno {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.yesno-btn {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid var(--c-green-100);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--c-green-700);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.yesno-btn.selected {
+  border-color: var(--c-green-600);
+  background: var(--c-green-600);
+  color: #fff;
+}
+
+#manageRole-page .danger-text {
+  color: var(--c-danger);
+}
+
+@media (max-width: 600px) {
+  #manageRole-page .role-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  #manageRole-page .role-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  #manageRole-page .role-actions {
+    justify-content: flex-end;
+  }
+
+  #roleDialog .dialog-heading,
+  #rankDialog .dialog-heading,
+  #roleContentDialog .dialog-heading,
+  .item-dialog .dialog-heading,
+  #roleDialog .dialog-body,
+  #rankDialog .dialog-body,
+  #roleContentDialog .dialog-body,
+  .item-dialog .dialog-body,
+  #roleDialog .actions,
+  #rankDialog .actions,
+  #roleContentDialog .actions,
+  .item-dialog .actions {
+    padding-right: 19px;
+    padding-left: 19px;
+  }
+}

@@ -1,0 +1,91 @@
+.wizard-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.wizard-tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--c-surface-alt);
+  color: var(--c-text-muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.wizard-tab .wizard-tab-num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--c-green-100);
+  color: var(--c-green-700);
+  font-size: 0.72rem;
+}
+
+.wizard-tab.active {
+  background: var(--grad-primary);
+  color: #fff;
+}
+
+.wizard-tab.active .wizard-tab-num { background: rgba(255, 255, 255, 0.28); color: #fff; }
+
+.wizard-tab.done { background: var(--c-blue-50); color: var(--c-blue-700); }
+.wizard-tab.done .wizard-tab-num { background: var(--c-blue-100); color: var(--c-blue-700); }
+
+.wizard-step { display: none; }
+.wizard-step.active { display: block; animation: wizardIn 0.25s ease; }
+
+@keyframes wizardIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.wizard-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.wizard-nav .spacer { flex: 1; }
+
+/* ── Drag & drop image zone ─────────────────────────────── */
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 28px 16px;
+  border: 2px dashed var(--c-green-300);
+  border-radius: 16px;
+  background: var(--c-green-50);
+  color: var(--c-text-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dropzone.dz-over {
+  border-color: var(--c-green-600);
+  background: var(--c-green-100);
+  color: var(--c-green-700);
+}
+
+.dropzone .dz-icon { font-size: 1.6rem; }
+.dropzone .dz-title { font-weight: 700; font-size: 0.86rem; color: var(--c-text); }
+.dropzone .dz-hint { font-size: 0.72rem; }
+
+.dropzone img.dz-preview {
+  max-width: 100%;
+  max-height: 160px;
+  border-radius: 12px;
+  object-fit: cover;
+}

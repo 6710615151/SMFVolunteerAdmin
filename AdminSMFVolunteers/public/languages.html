@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#001f84">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <meta name="app-version" content="v20260721-140533">
+  <title>Language Management — SMF Volunteer Admin</title>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/4.0.0/uicons-thin-straight/css/uicons-thin-straight.css">
+  <link rel="stylesheet" href="./css/main.css" />
+  <style data-hide-body>
+    body > *:not(script) { display: none !important; }
+  </style>
+</head>
+
+<body class="tx-editor-body">
+  <div id="tx-languages-page">
+    <header class="tx-editor-topbar">
+      <a href="./dashboard.html" class="tx-back-link">
+        <span class="fi fi-ts-arrow-left"></span> Dashboard
+      </a>
+      <div class="tx-editor-topbar__center">
+        <h1>Language <span>Management</span></h1>
+      </div>
+      <button type="button" class="primary" id="txAddLangBtn">+ Add Language</button>
+    </header>
+
+    <main class="tx-lang-page-main">
+      <section class="tx-lang-table-wrap">
+        <div class="tx-lang-controls">
+          <span class="tx-sort-label">Sort by:</span>
+          <div class="tx-sort-pills" id="txSortPills" role="group" aria-label="Sort languages">
+            <button type="button" class="tx-sort-pill active" data-sort="order" aria-pressed="true">
+              Custom Order
+            </button>
+            <button type="button" class="tx-sort-pill" data-sort="name-asc" aria-pressed="false">
+              Name A→Z
+            </button>
+            <button type="button" class="tx-sort-pill" data-sort="name-desc" aria-pressed="false">
+              Name Z→A
+            </button>
+            <button type="button" class="tx-sort-pill" data-sort="enabled-first" aria-pressed="false">
+              Enabled first
+            </button>
+            <button type="button" class="tx-sort-pill" data-sort="disabled-first" aria-pressed="false">
+              Disabled first
+            </button>
+          </div>
+        </div>
+        <div class="tx-lang-list" id="txLangList">
+          <div class="empty">Loading languages…</div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="txLangDialog">
+      <form id="txLangForm">
+        <div class="dialog-heading">
+          <div>
+            <span class="dialog-kicker">LANGUAGE</span>
+            <h2 id="txLangDialogTitle">Add Language</h2>
+          </div>
+          <button type="button" class="dialog-close" id="txLangCloseBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="dialog-body">
+          <label for="txLangFlag">Flag (emoji)</label>
+          <input class="field" id="txLangFlag" type="text" maxlength="4" placeholder="🇹🇭" required />
+
+          <label for="txLangCode">Language Code</label>
+          <input class="field" id="txLangCode" type="text" maxlength="10" pattern="[a-z]{2,10}"
+            placeholder="th" required />
+
+          <label for="txLangName">Language Name</label>
+          <input class="field" id="txLangName" type="text" maxlength="60" placeholder="Thai" required />
+
+          <label class="tx-checkbox-label">
+            <input type="checkbox" id="txLangEnabled" checked /> Enabled
+          </label>
+
+          <p class="error" id="txLangError" role="alert"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="secondary" id="txLangCancel">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <p id="appVersion" class="app-version" style="text-align:center;font-size:11px;color:var(--tx-muted,#94a3b8);padding:8px 16px;margin:0;">v20260721-140533</p>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./function/translation/languagesPage.js"></script>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./service-worker.js');
+        });
+    }
+</script>
+</body>
+
+</html>

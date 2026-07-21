@@ -1,0 +1,23 @@
+{
+  "name": "SMF Volunteer Admin",
+  "short_name": "SMF Admin",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#001f84",
+  "theme_color": "#001f84",
+  "description": "SMF Volunteer Admin Panel",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

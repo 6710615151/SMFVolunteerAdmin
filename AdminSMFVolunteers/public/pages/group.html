@@ -1,0 +1,202 @@
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#001f84">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icons/icon.svg">
+<div class="group-page">
+  <div id="group-page">
+    <div class="role-orb group-orb-1"></div>
+    <div class="role-orb group-orb-2"></div>
+
+    <main class="main-content">
+      <header class="market-header">
+        <div>
+          <h1>MANAGE <span>GROUP</span></h1>
+          <p class="sub">Create and manage volunteer groups and required roles.</p>
+        </div>
+
+        <button type="button" class="primary" id="createGroupButton">
+             CREATE GROUP
+        </button>
+      </header>
+
+      <section class="group-stats">
+        <article class="group-stat">
+          <span class="fi fi-ts-home"></span>
+          <strong id="allGroupCount">0</strong>
+          <small>TOTAL GROUPS</small>
+        </article>
+
+        <article class="group-stat ongoing">
+          <span class="fi fi-ts-circle"> </span>
+          <strong id="ongoingGroupCount">0</strong>
+          <small>UPCOMMING</small>
+        </article>
+
+        <article class="group-stat complete">
+          <span class="fi fi-ts-check-circle"> </span>
+          <strong id="completeGroupCount">0</strong>
+          <small>COMPLETE</small>
+        </article>
+      </section>
+
+      <section class="group-filters">
+        <input class="group-field" id="groupSearch" type="search" placeholder="Search groups..." />
+
+        <select class="group-field" id="groupStatusFilter">
+          <option value="all">All statuses</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="ongoing">Ongoing</option>
+          <option value="complete">Complete</option>
+        </select>
+
+        <div class="group-total">
+          Total <b id="visibleGroupCount">0</b> groups
+        </div>
+      </section>
+
+      <section class="groups" id="groups" aria-live="polite">
+        <p class="loading">Loading groups…</p>
+        </section>
+      <!-- Modal อยู่ภายใน canvas / main content -->
+       <div class = "center" >
+      <div class="group-modal" id="groupDialog" aria-hidden="true">
+        <div class="group-modal__backdrop"></div>
+
+        <section class="group-modal__panel" role="dialog" aria-modal="true" aria-labelledby="groupDialogTitle">
+          <form id="groupForm">
+            <div class="dialog-heading">
+              <div>
+                <span class="dialog-kicker">GROUP MANAGEMENT</span>
+                <h2 id="groupDialogTitle">Create group</h2>
+                <p>Create a meeting group and select required roles.</p>
+              </div>
+
+              <button type="button" class="dialog-close" id="cancelGroup" aria-label="Close dialog">
+                ×
+              </button>
+            </div>
+
+            <div class="dialog-body">
+              <label for="groupName">Group name</label>
+              <input class="group-field" id="groupName" maxlength="100" required
+                placeholder="e.g. Beach cleanup team" />
+
+              <div class="form-grid">
+                <div>
+                  <label for="meetingDate">Meeting date</label>
+                  <input class="group-field" id="meetingDate" type="date" required />
+                </div>
+
+                <div>
+                  <label for="meetingTime">Time</label>
+                  <input class="group-field" id="meetingTime" type="time" required />
+                </div>
+              </div>
+
+              <label for="meetingPlace">Place</label>
+              <input class="group-field" id="meetingPlace" maxlength="160" required
+                placeholder="e.g. Maikhao Dream" />
+
+              <label>Group status</label>
+              <div class="group-visibility-row">
+                <label class="group-visibility-option">
+                  <input type="radio" name="groupVisibility" id="groupVisibilityPublic" value="public" checked />
+                  <span><span class="fi fi-ts-globe"></span> Public</span>
+                </label>
+
+                <label class="group-visibility-option">
+                  <input type="radio" name="groupVisibility" id="groupVisibilityPrivate" value="private" />
+                  <span><span class="fi fi-ts-lock"></span> Private</span>
+                </label>
+
+                <input
+                  id="groupPassword"
+                  class="group-field"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="4"
+                  pattern="\d{4}"
+                  placeholder="4-digit password"
+                  disabled
+                  hidden
+                />
+              </div>
+              <p class="field-hint" id="groupVisibilityHint">
+                Public groups are visible to everyone. Private groups require a 4-digit password for users to join.
+              </p>
+
+              <label>Required roles</label>
+              <p class="field-hint">
+                Add roles needed in this group. The same role can be added more than once —
+                duplicates are counted and combined into the total needed automatically.
+              </p>
+
+              <div class="role-add-row">
+                <select class="group-field" id="roleAddSelect">
+                  <option value="">Loading roles…</option>
+                </select>
+                <button type="button" class="secondary" id="roleAddBtn">+ Add role</button>
+              </div>
+
+              <div class="role-picker" id="rolePicker">
+                <p class="picker-empty">No roles added yet.</p>
+              </div>
+
+              <p class="error" id="groupError" role="alert"></p>
+            </div>
+
+            <div class="actions">
+              <button type="button" class="secondary" id="cancelGroupFooter">
+                Cancel
+              </button>
+
+              <button type="submit" class="save">
+                Save group
+              </button>
+            </div>
+          </form>
+        </section>
+        </div>
+      </div>
+
+      <!-- Group detail modal (View) -->
+      <div class="center">
+        <div class="group-modal" id="groupDetailModal" aria-hidden="true">
+          <div class="group-modal__backdrop"></div>
+
+          <section class="group-modal__panel group-detail-panel" role="dialog" aria-modal="true"
+            aria-labelledby="groupDetailTitle">
+            <div class="dialog-heading">
+              <div>
+                <span class="dialog-kicker">GROUP DETAIL</span>
+                <h2 id="groupDetailTitle">Group name</h2>
+                <p id="groupDetailMeta">Date · Time · Place</p>
+                <p id="groupDetailPassword" class="group-detail-password" hidden></p>
+              </div>
+
+              <button type="button" class="dialog-close" id="closeGroupDetail" aria-label="Close dialog">
+                ×
+              </button>
+            </div>
+
+            <div class="dialog-body">
+              <label>Required roles</label>
+              <div class="role-detail-grid" id="groupDetailRoles">
+                <p class="picker-empty">No roles added yet.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('../service-worker.js');
+        });
+    }
+</script>

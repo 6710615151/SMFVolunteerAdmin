@@ -1,0 +1,15 @@
+# Firebase CLI ignores these when uploading to Hosting (paths relative to public/)
+
+# Editor & OS junk
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Node (if any tooling is added later)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Git
+.git/
+.gitignore

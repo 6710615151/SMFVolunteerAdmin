@@ -1,0 +1,102 @@
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#001f84">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icons/icon.svg">
+<div class="users-page">
+  <div id="users-page">
+    <div class="role-orb users-orb-1"></div>
+    <div class="role-orb users-orb-2"></div>
+
+    <main class="main-content">
+      <header class="market-header">
+        <div>
+          <h1>VOLUNTEER <span>USERS</span></h1>
+          <p class="sub">Users synced from the volunteer app (client database).</p>
+        </div>
+
+        <button type="button" class="primary" id="exportOptInButton">
+          EXPORT OPT-IN JSON
+        </button>
+      </header>
+
+      <section class="group-stats">
+        <article class="group-stat">
+          <span class="fi fi-ts-users-alt"></span>
+          <strong id="allUserCount">0</strong>
+          <small>TOTAL USERS</small>
+        </article>
+
+        <article class="group-stat ongoing">
+          <span class="fi fi-ts-badge-check"> </span>
+          <strong id="completeUserCount">0</strong>
+          <small>PROFILE COMPLETE</small>
+        </article>
+
+        <article class="group-stat complete">
+          <span class="fi fi-ts-envelope"> </span>
+          <strong id="optInUserCount">0</strong>
+          <small>NEWSLETTER OPT-IN</small>
+        </article>
+      </section>
+
+      <section class="group-filters">
+        <input class="group-field" id="userSearch" type="search" placeholder="Search username, name or email..." />
+
+        <label class="users-optin-check">
+          <input type="checkbox" id="optInOnlyFilter" />
+          Newsletter opt-in only
+        </label>
+
+        <div class="group-total">
+          Total <b id="visibleUserCount">0</b> users
+        </div>
+      </section>
+
+      <section class="users-list" id="users" aria-live="polite">
+        <p class="loading">Loading users…</p>
+      </section>
+
+      <!-- User detail modal -->
+      <div class="center">
+        <div class="group-modal" id="userDetailModal" aria-hidden="true">
+          <div class="group-modal__backdrop"></div>
+
+          <section class="group-modal__panel user-detail-panel" role="dialog" aria-modal="true"
+            aria-labelledby="userDetailTitle">
+            <div class="dialog-heading">
+              <div class="user-detail-heading">
+                <span class="users-avatar users-avatar--lg" id="userDetailAvatar"></span>
+                <div>
+                  <span class="dialog-kicker">USER DETAIL</span>
+                  <h2 id="userDetailTitle">username</h2>
+                  <p id="userDetailName">Full name</p>
+                </div>
+              </div>
+
+              <button type="button" class="dialog-close" id="closeUserDetail" aria-label="Close dialog">
+                ×
+              </button>
+            </div>
+
+            <div class="dialog-body">
+              <div class="user-detail-grid" id="userDetailInfo"></div>
+
+              <label>Joined groups</label>
+              <div class="role-detail-grid" id="userDetailGroups">
+                <p class="picker-empty">No groups joined yet.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('../service-worker.js');
+        });
+    }
+</script>

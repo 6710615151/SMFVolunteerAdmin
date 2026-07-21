@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#001f84">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="./icons/icon.svg">
+    <meta name="app-version" content="v20260721-140533">
+    <title>SMF Volunteer Admin</title>
+
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-thin-straight/css/uicons-thin-straight.css'>
+
+    <link rel="stylesheet" href="./css/main.css" />
+    <style data-hide-body>
+        /* Hide body content initially */
+        body > *:not(script) {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+  <nav class="nav" id="mainNav">
+    <div class="nav__logo">
+      <div class="nav__logo-mark">
+        <img id="logo-icon" src="https://res.cloudinary.com/a4mxuj2w/image/upload/v1784306437/presentation_1_zuvzm8.png" alt="logo">
+      </div>
+      <!-- <span class="nav__logo-text"> ADMINISTRATOR </span> -->
+    </div>
+
+    <div class="nav__user" id="navUser">
+      <span class="nav__user-avatar" id="navUserAvatar">A</span>
+      <div class="nav__user-info">
+        <strong id="navUserEmail">…</strong>
+        <small>Signed in</small>
+      </div>
+      <button class="nav__signout" id="logoutLink" title="Sign out">
+        <span class="fi fi-ts-sign-out-alt"></span>
+        <span class="nav__signout-label">Sign out</span>
+      </button>
+    </div>
+
+    <ul class="nav__links">
+      <li>
+        <a href="#" class="nav__link" data-page="home">
+          <span class="fi fi-ts-home"></span> HOME PAGE
+        </a>
+      </li>
+
+      <li>
+        <a href="#" class="nav__link" data-page="group">
+          <span class="fi fi-ts-users"> </span>  MANAGE GROUP
+        </a>
+      </li>
+      
+       <li>
+        <a href="#" class="nav__link" data-page="users">
+          <span class="fi fi-ts-users-alt"></span> USERS
+        </a>
+      </li>
+
+      <li>
+        <a href="#" class="nav__link" data-page="manageRole">
+          <span class="fi fi-ts-role-play"></span> MANAGE ROLE
+        </a>
+      </li>
+
+      <li><a href="#" class="nav__link" data-page="beach">
+          <span class="fi fi-ts-broom"></span> DAILY BEACH CLEANUPS
+        </a>
+      </li>
+
+      <li><a href="#" class="nav__link" data-page="monsoon">
+          <span class="fi fi-ts-cloud"></span> MONSOON CARETAKER
+        </a>
+      </li>
+
+      <li><a href="#" class="nav__link" data-page="event">
+          <span class="fi fi-ts-newspaper"></span> EVENTS BOARD
+        </a>
+      </li>
+
+      <li>
+        <a href="#" class="nav__link" data-page="translation">
+          <span class="fi fi-ts-world"></span> TRANSLATION CENTER
+        </a>
+      </li>
+
+      <li>
+        <a href="#" class="nav__link" data-page="rank">
+          <span class="fi fi-ts-star"></span> MANAGE RANK
+        </a>
+      </li>
+
+      <li class="nav__links-spacer"></li>
+    </ul>
+    <div class="nav__version" id="appVersion">v20260721-140533</div>
+  </nav>
+
+
+  <main class="canvas" id="canvas">
+
+    <div class="canvas__loader" id="canvasLoader">
+      <div class="canvas__loader-inner">
+        <span class="canvas__loader-mark"><span class="fi fi-ts-loading"></span></span>
+        <p class="canvas__loader-text">Loading…</p>
+      </div>
+    </div>
+
+    <div class="canvas__content" id="canvasContent">
+    </div>
+
+  </main>
+
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ================= SCRIPT ================= -->
+  <script type="module" src="./function/adminApp.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js');
+            });
+        }
+    </script>
+</body>
+
+</html>

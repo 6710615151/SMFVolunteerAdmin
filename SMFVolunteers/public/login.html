@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Login · SMF Volunteers</title>
+  <meta name="description" content="Sign in to SMF Volunteers — Sustainable Maikhao Foundation beach cleanup volunteer programme in Phuket, Thailand." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://smfvolunteers-th.web.app/login" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="app-version" content="v20260721-164005" />
+  <link rel="stylesheet" href="css/design-tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/language-selector.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+</head>
+<body>
+  <div id="smf-page-loader" class="smf-splash" aria-hidden="true">
+    <div class="smf-splash__inner">
+      <img class="smf-splash__logo" src="./assets/logo.png" alt="Sustainable Maikhao Foundation" />
+      <div class="smf-splash__creatures">
+        <span class="smf-splash__creature smf-splash__creature--1"><i class="fi fi-sr-fish"></i></span>
+        <span class="smf-splash__creature smf-splash__creature--2"><i class="fi fi-sr-turtle"></i></span>
+        <span class="smf-splash__creature smf-splash__creature--3"><i class="fi fi-sr-shell"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <div id="loginLanguageSelector"></div>
+
+    <main class="login-screen">
+      <div class="login-brand">
+        <div class="logo-circle">
+          <img src="./assets/logo.png" alt="SMF Volunteers" />
+        </div>
+        <h1>SMF Volunteers</h1>
+        <p>Sustainable Maikhao Foundation</p>
+      </div>
+
+      <section class="glass-card login-card">
+        <p class="form-error" id="formError"></p>
+
+        <div class="auth-step active" data-step="method">
+          <button class="btn-provider btn-google" id="googleLoginBtn">
+            <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59A14.5 14.5 0 0 1 9.5 24c0-1.59.28-3.14.76-4.59l-7.98-6.19A23.99 23.99 0 0 0 0 24c0 3.77.87 7.35 2.56 10.56l7.97-5.97z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 5.97C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span data-i18n="login.google"></span>
+          </button>
+          <div class="divider"><span>or</span></div>
+          <button class="btn-provider btn-email" id="emailMethodBtn">
+            <i class="fi fi-rr-envelope"></i>
+            <span data-i18n="login.emailMethod"></span>
+          </button>
+        </div>
+
+        <div class="auth-step" data-step="choice">
+          <button class="btn-back" data-back="method"><span>&larr;</span> <span data-i18n="common.back"></span></button>
+          <div class="step-title" data-i18n="login.choiceTitle"></div>
+          <div class="choice-grid">
+            <div class="choice-card" id="chooseSignIn">
+              <div class="choice-icon"><i class="fi fi-rr-arrow-right-to-arc"></i></div>
+              <div class="choice-label" data-i18n="login.signInLabel"></div>
+              <div class="choice-sub" data-i18n="login.signInSub"></div>
+            </div>
+            <div class="choice-card" id="chooseSignUp">
+              <div class="choice-icon"><i class="fi fi-rr-user-add"></i></div>
+              <div class="choice-label" data-i18n="login.signUpLabel"></div>
+              <div class="choice-sub" data-i18n="login.signUpSub"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-step" data-step="signin">
+          <button class="btn-back" data-back="choice"><span>&larr;</span> <span data-i18n="common.back"></span></button>
+          <div class="step-title" data-i18n="login.title"></div>
+          <form id="signinForm">
+            <div class="input-group">
+              <label for="signinEmail" data-i18n="login.email"></label>
+              <input type="email" id="signinEmail" placeholder="your@email.com" autocomplete="email" required />
+            </div>
+            <div class="input-group">
+              <label for="signinPassword" data-i18n="login.password"></label>
+              <input type="password" id="signinPassword" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" autocomplete="current-password" required />
+            </div>
+            <a href="#" class="forgot-link" id="forgotLink" data-i18n="login.forgotPassword"></a>
+            <button type="submit" class="btn-primary" id="signinSubmitBtn" data-i18n="login.button"></button>
+          </form>
+        </div>
+
+        <div class="auth-step" data-step="register">
+          <button class="btn-back" data-back="choice"><span>&larr;</span> <span data-i18n="common.back"></span></button>
+          <div class="step-title" data-i18n="register.title"></div>
+          <form id="registerForm">
+            <div class="input-group">
+              <label for="registerEmail" data-i18n="register.email"></label>
+              <div class="input-with-action">
+                <input type="email" id="registerEmail" placeholder="your@email.com" autocomplete="email" required />
+                <button type="button" class="btn-otp-send" id="sendOtpBtn" data-i18n="login.sendOtp"></button>
+              </div>
+            </div>
+            <div class="otp-fields" id="otpFields" hidden>
+              <div class="input-group">
+                <label for="otpCode" data-i18n="login.otpLabel"></label>
+                <div class="otp-row">
+                  <input type="text" id="otpCode" placeholder="000000" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+                  <button type="button" class="btn-otp-resend" id="resendOtpBtn" disabled data-i18n="login.otpResend"></button>
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="registerPassword" data-i18n="register.password"></label>
+                <input type="password" id="registerPassword" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" autocomplete="new-password" minlength="6" required />
+              </div>
+              <div class="input-group">
+                <label for="registerConfirmPassword" data-i18n="register.confirmPassword"></label>
+                <input type="password" id="registerConfirmPassword" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" autocomplete="new-password" minlength="6" required />
+              </div>
+              <div class="input-group">
+                <label for="registerPhone" data-i18n="login.phoneLabel"></label>
+                <input type="tel" id="registerPhone" placeholder="+66 8X-XXX-XXXX" autocomplete="tel" required />
+              </div>
+              <button type="submit" class="btn-primary" id="registerSubmitBtn" data-i18n="register.button"></button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="login-footer-note" data-i18n="login.footerNote"></div>
+    </main>
+  </div>
+
+  <div class="pwa-modal glass-card" id="pwaInstallModal" hidden>
+    <div class="pwa-modal__backdrop" id="pwaDismissBackdrop"></div>
+    <div class="pwa-modal__content glass-card">
+      <img class="pwa-modal__logo" src="./assets/logo.png" alt="" />
+      <h2 class="pwa-modal__title" id="pwaModalTitle"></h2>
+      <p class="pwa-modal__desc" id="pwaModalDesc"></p>
+      <div class="pwa-modal__actions">
+        <button class="btn-primary" id="pwaInstallBtn"></button>
+        <button class="btn-secondary" id="pwaDismissBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/device-guard.js"></script>
+  <script type="module" src="js/login.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+    if ("serviceWorker" in navigator) {
+      (async () => {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) {
+            reg.addEventListener("updatefound", () => {
+              const w = reg.installing;
+              if (!w) return;
+              w.addEventListener("statechange", () => {
+                if (w.state === "installed" && navigator.serviceWorker.controller) {
+                  import("./js/version-check.js").then(m => m.notifySwUpdate());
+                }
+              });
+            });
+          }
+        } catch (_) {}
+      })();
+    }
+  </script>
+</body>
+</html>

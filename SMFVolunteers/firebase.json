@@ -1,0 +1,50 @@
+{
+  "hosting": {
+    "public": "public",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          },
+          {
+            "key": "Pragma",
+            "value": "no-cache"
+          },
+          {
+            "key": "Expires",
+            "value": "0"
+          },
+          {
+            "key": "Content-Security-Policy",
+            "value": "default-src * 'unsafe-inline' 'unsafe-eval' data: blob:;"
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      { "source": "/favicon.ico", "destination": "/favicon.ico" },
+      { "source": "/robots.txt", "destination": "/robots.txt" },
+      { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
+      { "source": "/google5cff0fbb336707a5.html", "destination": "/google5cff0fbb336707a5.html" },
+      { "source": "/not-phone", "destination": "/not-phone.html" },
+      { "source": "/login", "destination": "/login.html" },
+      { "source": "/complete-profile", "destination": "/complete-profile.html" },
+      { "source": "/reset-password", "destination": "/reset-password.html" },
+      { "source": "/translation-center", "destination": "/translation-center.html" },
+      { "source": "**", "destination": "/index.html" }
+    ]
+  },
+  "database": {
+    "rules": "database.rules.json"
+  }
+}

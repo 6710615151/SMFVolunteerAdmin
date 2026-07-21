@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title data-i18n="translationCenter.pageTitle">Translation Center</title>
+  <meta name="description" content="SMF Volunteers Translation Center — help translate the volunteer app into more languages for the Sustainable Maikhao Foundation." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://smfvolunteers-th.web.app/translation-center" />
+  <link rel="shortcut icon" href="./assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/design-tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/navbar.css" />
+  <link rel="stylesheet" href="css/translation-center.css" />
+  <link rel="stylesheet" href="css/language-selector.css" />
+  <meta name="app-version" content="v20260721-164005" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Splash while auth + admin checks resolve -->
+    <div id="splash" class="smf-splash">
+      <div class="smf-splash__inner">
+        <img class="smf-splash__logo" src="./assets/logo.png" alt="Sustainable Maikhao Foundation" />
+        <div class="smf-splash__creatures">
+          <span class="smf-splash__creature smf-splash__creature--1"><i class="fi fi-sr-fish"></i></span>
+          <span class="smf-splash__creature smf-splash__creature--2"><i class="fi fi-sr-turtle"></i></span>
+          <span class="smf-splash__creature smf-splash__creature--3"><i class="fi fi-sr-shell"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <header class="tc-header">
+      <div id="langTrigger"></div>
+      <a href="pages/profile.js" onclick="event.preventDefault(); history.back();" class="btn-back" style="display:inline-flex;align-items:center;gap:4px;margin-bottom:10px;background:none;border:none;color:var(--color-caption);cursor:pointer;font-size:14px;">
+        <span>‹</span> <span data-i18n="common.back">Back</span>
+      </a>
+      <h1 data-i18n="translationCenter.title">Translation Center</h1>
+      <p data-i18n="translationCenter.subtitle">Manage dynamic content translations. Static app text lives in local JSON and isn't editable here.</p>
+    </header>
+
+    <nav class="tc-tabs" id="tcTabs"></nav>
+
+    <div id="tcContent"></div>
+  </div>
+
+  <script type="module" src="./js/device-guard.js"></script>
+  <script type="module" src="./js/translation-center.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  (async () => {
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) {
+        reg.addEventListener("updatefound", () => {
+          const w = reg.installing;
+          if (!w) return;
+          w.addEventListener("statechange", () => {
+            if (w.state === "installed" && navigator.serviceWorker.controller) {
+              import("./js/version-check.js").then(m => m.notifySwUpdate());
+            }
+          });
+        });
+      }
+    } catch (_) {}
+  })();
+}
+</script>
+</body>
+</html>

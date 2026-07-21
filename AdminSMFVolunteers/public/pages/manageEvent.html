@@ -1,0 +1,164 @@
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#001f84">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="../icons/icon.svg">
+<div class="event-page">
+  <div id="event-page">
+    <div class="event-orb event-orb-1"></div>
+    <div class="event-orb event-orb-2"></div>
+
+    <main class="main-content">
+      <header class="event-header">
+        <div>
+          <h1>EVENT <span>MARKETPLACE</span></h1>
+          <p>Create, publish, and manage volunteer events.</p>
+        </div>
+
+        <button type="button" class="event-primary" id="createEventButton">
+          + CREATE EVENT
+        </button>
+      </header>
+
+      <section class="event-toolbar">
+        <input id="eventSearch" type="search" placeholder="Search events..." />
+        <span>Total <b id="eventCount">0</b> events</span>
+      </section>
+
+      <section class="event-list" id="events" aria-live="polite">
+        <p class="event-loading">Loading events…</p>
+      </section>
+
+      <!-- Create / edit modal (3-step wizard) -->
+      <div class="event-modal" id="eventFormModal" aria-hidden="true">
+        <div class="event-modal-backdrop"></div>
+
+        <section class="event-modal-panel" role="dialog" aria-modal="true"
+          aria-labelledby="eventFormTitle">
+          <form id="eventForm">
+            <header class="event-modal-header">
+              <div>
+                <small>EVENT MANAGEMENT</small>
+                <h2 id="eventFormTitle">Create event</h2>
+              </div>
+
+              <button type="button" class="event-close" data-close="eventFormModal">
+                ×
+              </button>
+            </header>
+
+            <div class="wizard-tabs">
+              <button type="button" class="wizard-tab" data-estep="1"><span class="wizard-tab-num">1</span> Details</button>
+              <button type="button" class="wizard-tab" data-estep="2"><span class="wizard-tab-num">2</span> Description</button>
+              <button type="button" class="wizard-tab" data-estep="3"><span class="wizard-tab-num">3</span> Picture</button>
+            </div>
+
+            <div class="event-modal-body">
+
+              <div class="wizard-step" data-epanel="1">
+                <label for="eventTitle">Event title</label>
+                <input id="eventTitle" maxlength="140" required
+                  placeholder="e.g. Beach Cleanup Day" />
+
+                <div class="event-form-grid">
+                  <div>
+                    <label for="eventDate">Date</label>
+                    <input id="eventDate" type="date" required />
+                  </div>
+
+                  <div>
+                    <label for="eventTime">Time</label>
+                    <input id="eventTime" type="time" required />
+                  </div>
+                </div>
+
+                <label for="eventLocation">Location</label>
+                <input id="eventLocation" maxlength="180" required
+                  placeholder="e.g. Maikhao Beach" />
+              </div>
+
+              <div class="wizard-step" data-epanel="2">
+                <label for="eventDescription">Additional details</label>
+                <textarea id="eventDescription" maxlength="2000"
+                  placeholder="Tell volunteers what to prepare, event plan, contact details…"></textarea>
+              </div>
+
+              <div class="wizard-step" data-epanel="3">
+                <label>Event image</label>
+                <div class="dropzone" id="eventDropzone">
+                  <span class="dz-icon"><span class="fi fi-ts-picture"> </span></span>
+                  <span class="dz-title">Drag & drop an image, or click to browse</span>
+                  <span class="dz-hint">PNG, JPG, or WebP · up to 5MB</span>
+                  <img class="dz-preview" id="eventPreview" alt="" hidden />
+                </div>
+                <input id="eventImage" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              </div>
+
+              <p class="event-error" id="eventError" role="alert"></p>
+            </div>
+
+            <footer class="event-modal-footer wizard-nav">
+              <button type="button" class="event-secondary" id="eventPrev"><span class="fi fi-ts-arrow-left"> </span> Back</button>
+              <span class="spacer"></span>
+              <button type="button" class="event-secondary" data-close="eventFormModal">
+                Cancel
+              </button>
+              <button type="button" class="event-primary" id="eventNext">Next <span class="fi fi-arrow-right"> </span></button>
+              <button type="submit" class="event-save" id="eventSaveBtn" hidden>Save event</button>
+            </footer>
+          </form>
+        </section>
+      </div>
+
+      <!-- Full event detail -->
+      <div class="event-modal" id="eventDetailModal" aria-hidden="true">
+        <div class="event-modal-backdrop"></div>
+
+        <section class="event-detail-panel" role="dialog" aria-modal="true"
+          aria-labelledby="eventDetailTitle">
+          <div class="dialog-heading">
+            <div>
+              <span class="dialog-kicker">EVENT DETAIL</span>
+              <h2 id="eventDetailTitle">Event</h2>
+            </div>
+            <button type="button" class="dialog-close" data-close="eventDetailModal" aria-label="Close">&times;</button>
+          </div>
+
+          <div class="event-detail-scroll">
+            <img id="eventDetailImage" alt="" />
+
+            <div class="event-detail-body">
+              <span id="eventDetailDate" class="event-date-badge"></span>
+
+              <div class="event-detail-meta">
+                <span id="eventDetailTime"></span>
+                <span id="eventDetailLocation"></span>
+              </div>
+
+              <p id="eventDetailDescription"></p>
+
+              <div class="event-detail-actions">
+                <button type="button" class="event-secondary" id="editEventButton">
+                  Edit event
+                </button>
+                <button type="button" class="event-primary" id="resendEmailButton">
+                  Resend email
+                </button>
+                <button type="button" class="event-danger" id="deleteEventButton">
+                  Delete event
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('../service-worker.js');
+        });
+    }
+</script>

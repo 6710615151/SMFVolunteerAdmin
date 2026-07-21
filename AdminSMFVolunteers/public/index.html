@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#001f84">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="./icons/icon.svg">
+    <meta name="app-version" content="v20260721-140533">
+    <title>SMF Volunteer Admin</title>
+    <style data-hide-body>
+      body > *:not(script) { display: none !important; }
+    </style>
+    <style>
+        body { margin:0; height:100vh; display:flex; align-items:center; justify-content:center; background:#001f84; font-family:'DM Sans', sans-serif; }
+        img { width:96px; opacity:0.9; animation: pulse 1.4s ease-in-out infinite; }
+        @keyframes pulse { 0%,100%{opacity:.6} 50%{opacity:1} }
+    </style>
+</head>
+<body>
+    <img src="https://res.cloudinary.com/a4mxuj2w/image/upload/v1784306437/presentation_1_zuvzm8.png" alt="SMF Volunteer Admin">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js');
+            });
+        }
+    </script>
+    <script type="module">
+        import { getFirebase, isAllowedEmail } from "./function/appConfig.js";
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        const { auth } = await getFirebase();
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user && (await isAllowedEmail(user.email))) {
+                window.location.replace("./dashboard.html");
+            } else {
+                window.location.replace("./auth.html");
+            }
+        });
+    </script>
+</body>
+</html>

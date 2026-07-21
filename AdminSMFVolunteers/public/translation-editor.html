@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#001f84">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+  <meta name="app-version" content="v20260721-140533">
+  <title>Translation Editor — SMF Volunteer Admin</title>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/4.0.0/uicons-thin-straight/css/uicons-thin-straight.css">
+  <link rel="stylesheet" href="./css/main.css" />
+  <style data-hide-body>
+    body > *:not(script) { display: none !important; }
+  </style>
+</head>
+
+<body class="tx-editor-body">
+  <div id="tx-editor-page">
+    <header class="tx-editor-topbar">
+      <a href="./dashboard.html" class="tx-back-link">
+        <span class="fi fi-ts-arrow-left"></span> Dashboard
+      </a>
+      <div class="tx-editor-topbar__center">
+        <span id="txEditorLangFlag">🌐</span>
+        <h1 id="txEditorLangName">Translation Editor</h1>
+      </div>
+      <div class="tx-editor-topbar__actions">
+        <input class="field tx-global-search" id="txGlobalSearch" type="search"
+          placeholder="Search English, translation, path…" autocomplete="off" />
+      </div>
+    </header>
+
+    <div class="tx-editor-filters" id="txEditorFilters">
+      <button type="button" class="tx-filter-pill active" data-filter="all">All</button>
+      <button type="button" class="tx-filter-pill" data-filter="missing">Missing</button>
+      <button type="button" class="tx-filter-pill" data-filter="approved">Approved</button>
+      <div class="tx-filter-divider"></div>
+      <button type="button" class="tx-sort-pill active" id="txSortNewest" data-sort="newest" aria-pressed="true">
+        🕐 Newest first
+      </button>
+      <button type="button" class="tx-sort-pill" id="txSortOldest" data-sort="oldest" aria-pressed="false">
+        🕐 Oldest first
+      </button>
+    </div>
+
+    <div class="tx-editor-grid">
+      <aside class="tx-editor-col tx-editor-col--nav" id="txCategoryNav">
+        <h2>Categories</h2>
+        <nav id="txCategoryList"></nav>
+      </aside>
+
+      <section class="tx-editor-col tx-editor-col--list">
+        <div class="tx-string-list" id="txStringList">
+          <div class="empty">Loading strings…</div>
+        </div>
+      </section>
+
+      <aside class="tx-editor-col tx-editor-col--editor" id="txEditorPanel">
+        <div class="tx-editor-empty" id="txEditorEmpty">
+          <span class="fi fi-ts-text"></span>
+          <p>Select a string to translate</p>
+        </div>
+
+        <div class="tx-editor-form" id="txEditorForm" hidden>
+          <div class="tx-editor-meta">
+            <span class="tx-badge" id="txEditorCategory"></span>
+            <code id="txEditorPath"></code>
+            <small id="txEditorObjectId"></small>
+          </div>
+
+          <label>English (source)</label>
+          <div class="tx-source-box" id="txEditorSource"></div>
+
+          <label for="txEditorTranslation">Translation</label>
+          <textarea class="field" id="txEditorTranslation" rows="5"></textarea>
+          <p class="error" id="txEditorError" role="alert"></p>
+
+          <div class="tx-memory-hint" id="txMemoryHint" hidden></div>
+
+          <div class="tx-context-preview" id="txContextPreview"></div>
+
+          <div class="tx-live-preview">
+            <label>Live Preview</label>
+            <div class="tx-preview-box" id="txLivePreview"></div>
+          </div>
+
+          <div class="tx-editor-actions">
+            <button type="button" class="primary" id="txSaveBtn">Save</button>
+            <button type="button" class="secondary" id="txCopyBtn">Copy English</button>
+          </div>
+          <div class="tx-editor-nav-actions">
+            <button type="button" class="secondary" id="txPrevBtn">Previous</button>
+            <button type="button" class="secondary" id="txNextMissingBtn">Next Missing</button>
+          </div>
+
+          <details class="tx-history-panel">
+            <summary>History</summary>
+            <div id="txHistoryList"></div>
+          </details>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <p id="appVersion" class="app-version" style="text-align:center;font-size:11px;color:var(--tx-muted,#94a3b8);padding:8px 16px;margin:0;">v20260721-140533</p>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./function/translation/translationEditor.js"></script>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./service-worker.js');
+        });
+    }
+</script>
+</body>
+
+</html>

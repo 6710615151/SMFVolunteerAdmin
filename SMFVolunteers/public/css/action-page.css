@@ -1,0 +1,82 @@
+.action-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 20px;
+  background: var(--color-bg);
+}
+
+.action-card {
+  width: 100%;
+  max-width: 380px;
+  padding: 36px 28px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-surface), var(--color-secondary-soft));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.action-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-nature);
+  box-shadow: 0 4px 16px rgba(34, 197, 94, 0.25), 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+.action-icon.state-error {
+  background: linear-gradient(135deg, var(--color-danger), #F87171);
+}
+
+.action-icon svg {
+  width: 30px;
+  height: 30px;
+  color: #fff;
+}
+
+.action-card h1 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.action-card p {
+  color: var(--color-caption);
+  font-size: 14px;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.action-spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  margin: 0 auto 20px;
+  animation: spin 0.8s linear infinite;
+}
+
+.action-card .input-group {
+  text-align: left;
+}
+
+.action-card .btn-primary {
+  margin-top: 8px;
+}
+
+.action-back-link {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-secondary);
+  transition: color var(--transition-fast);
+}

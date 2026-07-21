@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="../manifest.json">
+    <meta name="theme-color" content="#001f84">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="../icons/icon.svg">
+<title>ตารางเวรอาสาชายหาด</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style data-hide-body>
+  body > *:not(script) { display: none !important; }
+</style>
+<style>
+  :root{
+    --sand: #EAE3D0;
+    --sand-deep: #DED4B9;
+    --navy: #123A4A;
+    --navy-soft: #33586A;
+    --teal: #2F8F86;
+    --teal-soft: #DCEDEA;
+    --gold: #D99A2B;
+    --gold-soft: #FBEDD3;
+    --line: rgba(18,58,74,0.12);
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--navy);
+    font-family:'IBM Plex Sans Thai', sans-serif;
+    min-height:100vh;
+  }
+  .wrap{
+    max-width:480px;
+    margin:0 auto;
+    padding:28px 18px 60px;
+  }
+  header{
+    text-align:center;
+    margin-bottom:22px;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--navy-soft);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Noto Serif Thai', serif;
+    font-weight:700;
+    font-size:28px;
+    margin:0 0 4px;
+    line-height:1.25;
+  }
+  .sub{
+    font-size:13px;
+    color:var(--navy-soft);
+    margin:0;
+  }
+  .arc{
+    height:6px;
+    border-radius:6px;
+    margin:18px auto 0;
+    max-width:220px;
+    background:linear-gradient(90deg, var(--teal), var(--gold));
+  }
+
+  /* connection card */
+  .card{
+    background:#fff;
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:0 1px 0 var(--line), 0 10px 24px -18px rgba(18,58,74,0.4);
+    margin-bottom:18px;
+  }
+  .card h2{
+    font-size:14px;
+    margin:0 0 10px;
+    font-weight:600;
+  }
+  textarea{
+    width:100%;
+    min-height:110px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    padding:10px 12px;
+    font-family:'IBM Plex Sans Thai', monospace;
+    font-size:12.5px;
+    resize:vertical;
+    background:#FBFAF6;
+    color:var(--navy);
+  }
+  textarea:focus{outline:2px solid var(--teal); outline-offset:1px;}
+  .row{display:flex; gap:8px; margin-top:10px; align-items:center; flex-wrap:wrap;}
+  button{
+    appearance:none;
+    border:none;
+    background:var(--navy);
+    color:#fff;
+    padding:10px 16px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  button:active{transform:scale(0.98);}
+  button.ghost{
+    background:transparent;
+    color:var(--navy-soft);
+    border:1px solid var(--line);
+  }
+  .status{font-size:12.5px; color:var(--navy-soft);}
+  .status.err{color:#B23A2E;}
+  .status.ok{color:var(--teal);}
+  details summary{cursor:pointer; font-size:12px; color:var(--navy-soft); margin-top:8px;}
+
+  /* schedule */
+  #schedule{display:none;}
+  .day-card{
+    background:#fff;
+    border-radius:var(--radius);
+    margin-bottom:14px;
+    overflow:hidden;
+    box-shadow:0 1px 0 var(--line), 0 10px 24px -20px rgba(18,58,74,0.35);
+  }
+  .day-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    padding:14px 16px 10px;
+  }
+  .day-head .th{
+    font-family:'Noto Serif Thai', serif;
+    font-weight:700;
+    font-size:18px;
+  }
+  .day-head .en{
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--navy-soft);
+    text-transform:uppercase;
+  }
+  .slots{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .slot{
+    padding:12px 14px 16px;
+    min-height:64px;
+  }
+  .slot.am{background:var(--teal-soft);}
+  .slot.pm{background:var(--gold-soft);}
+  .slot-label{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.04em;
+    display:flex;
+    align-items:center;
+    gap:5px;
+    margin-bottom:8px;
+  }
+  .slot.am .slot-label{color:var(--teal);}
+  .slot.pm .slot-label{color:var(--gold);}
+  .chip{
+    display:inline-block;
+    background:rgba(255,255,255,0.7);
+    border-radius:8px;
+    padding:5px 8px;
+    font-size:12.5px;
+    margin:0 5px 5px 0;
+    line-height:1.3;
+  }
+  .empty{
+    font-size:12px;
+    color:rgba(18,58,74,0.4);
+    font-style:normal;
+  }
+  footer{
+    text-align:center;
+    font-size:11px;
+    color:var(--navy-soft);
+    margin-top:20px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Beach Volunteer Roster</div>
+    <h1>ตารางเวรอาสาชายหาด</h1>
+    <p class="sub">เช้า • เที่ยง — จันทร์ ถึง อาทิตย์</p>
+    <div class="arc"></div>
+  </header>
+
+  <div class="card" id="connectCard">
+    <h2>เชื่อมต่อ Firebase</h2>
+    <textarea id="configInput" placeholder='วาง Firebase config เช่น
+{
+  "apiKey": "...",
+  "authDomain": "...",
+  "databaseURL": "https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app",
+  "projectId": "..."
+}'></textarea>
+    <div class="row">
+      <button id="connectBtn">เชื่อมต่อและดึงข้อมูล</button>
+      <button class="ghost" id="disconnectBtn" style="display:none;">ตัดการเชื่อมต่อ</button>
+      <span class="status" id="statusText"></span>
+    </div>
+    <details>
+      <summary>หา config ตรงไหน</summary>
+      <div style="font-size:12px; color:var(--navy-soft); margin-top:6px; line-height:1.5;">
+        Firebase console → เลือกโปรเจกต์ → ⚙️ Project settings → ในหัวข้อ "Your apps" คัดลอกค่า firebaseConfig มาวางที่ช่องด้านบน (ต้องมี databaseURL ด้วย) และต้องตั้ง Realtime Database rules ให้อ่านได้ (เช่น ".read": true สำหรับทดสอบ)
+      </div>
+    </details>
+  </div>
+
+  <div id="schedule"></div>
+
+  <footer>อัปเดตอัตโนมัติเมื่อข้อมูลใน Firebase เปลี่ยน</footer>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, onValue, off } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const DAYS = [
+    { key: "mon", th: "วันจันทร์", en: "Mon" },
+    { key: "tue", th: "วันอังคาร", en: "Tue" },
+    { key: "wed", th: "วันพุธ", en: "Wed" },
+    { key: "thu", th: "วันพฤหัสบดี", en: "Thu" },
+    { key: "fri", th: "วันศุกร์", en: "Fri" },
+    { key: "sat", th: "วันเสาร์", en: "Sat" },
+    { key: "sun", th: "วันอาทิตย์", en: "Sun" },
+  ];
+
+  const configInput = document.getElementById("configInput");
+  const connectBtn = document.getElementById("connectBtn");
+  const disconnectBtn = document.getElementById("disconnectBtn");
+  const statusText = document.getElementById("statusText");
+  const scheduleEl = document.getElementById("schedule");
+
+  let app, db, scheduleRef, locationsRef;
+  let locationsMap = {};
+  let latestSchedule = {};
+
+  function setStatus(msg, type){
+    statusText.textContent = msg;
+    statusText.className = "status" + (type ? " " + type : "");
+  }
+
+  function renderSchedule(){
+    scheduleEl.innerHTML = "";
+    DAYS.forEach(day => {
+      const dayData = latestSchedule[day.key] || {};
+      const amIds = dayData.am || [];
+      const pmIds = dayData.pm || [];
+
+      const amNames = amIds.map(id => locationsMap[id]?.name || "(ไม่พบชื่อ)");
+      const pmNames = pmIds.map(id => locationsMap[id]?.name || "(ไม่พบชื่อ)");
+
+      const card = document.createElement("div");
+      card.className = "day-card";
+      card.innerHTML = `
+        <div class="day-head">
+          <span class="th">${day.th}</span>
+          <span class="en">${day.en}</span>
+        </div>
+        <div class="slots">
+          <div class="slot am">
+            <div class="slot-label">☀ เช้า</div>
+            ${amNames.length ? amNames.map(n => `<span class="chip">${n}</span>`).join("") : `<div class="empty">ไม่มีเวร</div>`}
+          </div>
+          <div class="slot pm">
+            <div class="slot-label">☼ เที่ยง</div>
+            ${pmNames.length ? pmNames.map(n => `<span class="chip">${n}</span>`).join("") : `<div class="empty">ไม่มีเวร</div>`}
+          </div>
+        </div>
+      `;
+      scheduleEl.appendChild(card);
+    });
+  }
+
+  function connect(){
+    let cfg;
+    try{
+      cfg = JSON.parse(configInput.value);
+    }catch(e){
+      setStatus("รูปแบบ config ไม่ถูกต้อง (ต้องเป็น JSON)", "err");
+      return;
+    }
+    if(!cfg.databaseURL){
+      setStatus("ไม่พบ databaseURL ใน config", "err");
+      return;
+    }
+
+    try{
+      setStatus("กำลังเชื่อมต่อ...", "");
+      app = initializeApp(cfg, "beach-schedule-" + Date.now());
+      db = getDatabase(app);
+      locationsRef = ref(db, "beachLocations");
+      scheduleRef = ref(db, "beachSchedule");
+
+      onValue(locationsRef, (snap) => {
+        locationsMap = snap.val() || {};
+        renderSchedule();
+      }, (err) => {
+        setStatus("อ่าน beachLocations ไม่ได้: " + err.message, "err");
+      });
+
+      onValue(scheduleRef, (snap) => {
+        latestSchedule = snap.val() || {};
+        renderSchedule();
+        scheduleEl.style.display = "block";
+        setStatus("เชื่อมต่อแล้ว • ข้อมูลอัปเดตอัตโนมัติ", "ok");
+        disconnectBtn.style.display = "inline-block";
+      }, (err) => {
+        setStatus("อ่าน beachSchedule ไม่ได้: " + err.message, "err");
+      });
+    }catch(e){
+      setStatus("เชื่อมต่อไม่สำเร็จ: " + e.message, "err");
+    }
+  }
+
+  function disconnect(){
+    if(scheduleRef) off(scheduleRef);
+    if(locationsRef) off(locationsRef);
+    scheduleEl.style.display = "none";
+    scheduleEl.innerHTML = "";
+    disconnectBtn.style.display = "none";
+    setStatus("ตัดการเชื่อมต่อแล้ว", "");
+  }
+
+  connectBtn.addEventListener("click", connect);
+  disconnectBtn.addEventListener("click", disconnect);
+</script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('../service-worker.js');
+            });
+        }
+    </script>
+</body>
+</html>

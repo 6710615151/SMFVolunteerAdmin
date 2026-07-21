@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Complete your profile · SMF Volunteers</title>
+  <meta name="description" content="Finish setting up your SMF Volunteers profile — Sustainable Maikhao Foundation beach cleanup volunteer programme in Phuket, Thailand." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://smfvolunteers-th.web.app/complete-profile" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="app-version" content="v20260721-164005" />
+  <link rel="stylesheet" href="css/design-tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/complete-profile.css" />
+  <link rel="stylesheet" href="css/language-selector.css" />
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-solid-rounded/css/uicons-solid-rounded.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/4.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-thin-rounded/css/uicons-thin-rounded.css">
+  <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/4.0.0/uicons-thin-straight/css/uicons-thin-straight.css'>
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-brands/css/uicons-brands.css">
+</head>
+
+<body>
+  <!-- Page loader: visible immediately, hidden once auth + profile load -->
+  <div id="smf-page-loader" class="smf-splash" aria-hidden="true">
+    <div class="smf-splash__inner">
+      <img class="smf-splash__logo" src="./assets/logo.png" alt="Sustainable Maikhao Foundation" />
+             <div class="smf-splash__creatures">
+          <span class="smf-splash__creature smf-splash__creature--1"><i class="fi fi-sr-fish"></i></span>
+           <span class="smf-splash__creature smf-splash__creature--2"><i class="fi fi-sr-turtle"></i></span>
+          <span class="smf-splash__creature smf-splash__creature--3"><i class="fi fi-sr-shell"></i></span>
+        </div>
+    </div>
+  </div>
+
+  <div id="app">
+    <div id="langTrigger"></div>
+    <main class="profile-screen">
+      <div class="profile-header">
+        <h1 data-i18n="completeProfile.pageTitle">Your Profile</h1>
+        <p data-i18n="completeProfile.pageSubtitle">Complete your profile before getting started. It only takes a minute.</p>
+      </div>
+
+      <section class="profile-card glass-card">
+        <p class="form-error" id="formError"></p>
+
+        <form id="profileForm">
+          <div class="profile-section-label" style="font-size: medium; margin-bottom: 14px; margin-top: 14px; text-align: center;" data-i18n="completeProfile.sectionAccount">Account Information</div>
+
+          <div class="input-group">
+            <label for="avatarUrl"><i class="fi fi-rr-circle-user"></i> <span data-i18n="completeProfile.labelAvatar">Profile picture</span></label>
+            <div class="avatar-preview" id="avatarPreview" style="display:none; margin-top: 10px;">
+              <img id="avatarPreviewImg" alt="Avatar preview" />
+              <span id="avatarPreviewError" style="display:none;" data-i18n="completeProfile.avatarLoadError">Couldn't load image from that URL</span>
+            </div>
+
+            <label data-i18n="completeProfile.labelChooseAvatar">Choose an avatar</label>
+          </div>
+          <div class="avatar-gallery" id="avatarGallery"></div>
+          <button type="button" class="btn-secondary avatar-shuffle-btn" id="avatarShuffleBtn">
+            <i class="fi fi-rr-rotate-right"></i>
+            <span data-i18n="completeProfile.avatarShuffle">Show other options</span>
+          </button>
+
+          <div class="input-group" style="display: none;">
+            <label for="avatarUrl"><span data-i18n="completeProfile.labelAvatarUrl">Or paste your own image URL</span> <span style="font-weight:400;text-transform:none;" data-i18n="completeProfile.labelAvatarUrlOptional">(optional)</span></label>
+            <input type="url" id="avatarUrl" placeholder="https://example.com/your-photo.jpg" autocomplete="off" />
+          </div>
+
+          <div class="input-group">
+            <label for="username"><i class="fi fi-rr-id-badge"></i> <span data-i18n="completeProfile.labelUsername">Username</span></label>
+            <input type="text" id="username" data-i18n-placeholder="completeProfile.placeholderUsername" placeholder="e.g. Blue_turtle" autocomplete="off" required minlength="3" maxlength="24" />
+          </div>
+          <p class="input-hint" data-i18n="completeProfile.usernameHint">Use letters, numbers, and underscores only. Minimum 3 characters.</p>
+
+          <div class="input-group">
+            <label for="fullName"><i class="fi fi-rr-user"></i> <span data-i18n="completeProfile.labelFullName">Full name</span></label>
+            <input type="text" id="fullName" data-i18n-placeholder="completeProfile.placeholderFullName" placeholder="Enter your full name" autocomplete="name" required />
+          </div>
+
+          <div class="input-group readonly">
+            <label for="emailField"><i class="fi fi-rr-envelope"></i> <span data-i18n="completeProfile.labelEmail">Email Address</span></label>
+            <input type="email" id="emailField" disabled />
+          </div>
+
+          <div class="profile-section-label">
+            <span data-i18n="completeProfile.sectionSocial">Social Media</span><span style="font-weight:400;text-transform:none;" data-i18n="completeProfile.sectionSocialOptional"> (Optional)</span>
+          </div>
+
+          <div class="input-group">
+            <label for="facebook"><i class="fi fi-brands-facebook"></i> <span data-i18n="completeProfile.labelFacebook">Facebook</span></label>
+            <div class="input-with-prefix">
+              <span>facebook.com/</span>
+              <input type="text" id="facebook" data-i18n-placeholder="completeProfile.placeholderFacebook" placeholder="yourusername" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="instagram"><i class="fi fi-brands-instagram"></i> <span data-i18n="completeProfile.labelInstagram">Instagram</span></label>
+            <div class="input-with-prefix">
+              <span>@</span>
+              <input type="text" id="instagram" data-i18n-placeholder="completeProfile.placeholderInstagram" placeholder="yourusername" autocomplete="off" />
+            </div>
+          </div>
+
+          <label class="newsletter-toggle" for="newsletterOptIn">
+            <input type="checkbox" id="newsletterOptIn" />
+            <span class="newsletter-copy">
+              <i class="fi fi-rr-envelope-open"></i>
+              <strong data-i18n="completeProfile.newsletterLabel">Receive updates from the Foundation</strong>
+              <span data-i18n="completeProfile.newsletterDetail">Receive occasional emails about upcoming events, volunteer activities, and news from the Sustainable Maikhao Foundation. You can unsubscribe at any time from your profile settings.</span>
+            </span>
+          </label>
+
+          <button type="submit" class="btn-primary" id="submitProfileBtn"><i class="fi fi-ts-check"></i> <span data-i18n="completeProfile.startBtn">Get Started</span></button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/device-guard.js"></script>
+  <script type="module" src="js/complete-profile.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js");
+    }
+  </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  (async () => {
+    try {
+      const reg = await navigator.serviceWorker.getRegistration();
+      if (reg) {
+        reg.addEventListener("updatefound", () => {
+          const w = reg.installing;
+          if (!w) return;
+          w.addEventListener("statechange", () => {
+            if (w.state === "installed" && navigator.serviceWorker.controller) {
+              import("./js/version-check.js").then(m => m.notifySwUpdate());
+            }
+          });
+        });
+      }
+    } catch (_) {}
+  })();
+}
+</script>
+</body>
+
+</html>

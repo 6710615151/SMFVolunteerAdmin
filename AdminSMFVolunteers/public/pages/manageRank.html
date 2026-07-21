@@ -1,0 +1,69 @@
+<div class="manageRank-page">
+  <div id="manageRole-page">
+    <div class="role-orb role-orb-1"></div>
+    <div class="role-orb role-orb-2"></div>
+    <div class="role-orb role-orb-3"></div>
+    <div class="role-orb role-orb-4"></div>
+
+    <main class="main-content">
+      <header class="market-header">
+        <div>
+          <h1>RANK <span>MANAGEMENT</span></h1>
+          <p class="sub">Manage rank tiers, their score thresholds, and icons</p>
+        </div>
+        <button type="button" class="primary" id="createRankBtn">CREATE RANK</button>
+      </header>
+
+      <section class="stats" aria-label="Rank statistics">
+        <article class="stat">
+          <span class="fi fi-ts-star"></span>
+          <strong class="number" id="allCount">0</strong>
+          <span class="label">TOTAL RANKS</span>
+        </article>
+      </section>
+
+      <section class="roles roles--bar" id="ranks" aria-live="polite">
+        <p class="loading">Loading ranks…</p>
+      </section>
+    </main>
+
+    <dialog id="rankDialog">
+      <form id="rankForm">
+        <div class="dialog-heading">
+          <div>
+            <span class="dialog-kicker">RANK MANAGEMENT</span>
+            <h2 id="dialogTitle">Create rank</h2>
+          </div>
+          <button type="button" class="dialog-close" id="rankCloseBtn" aria-label="Close">&times;</button>
+        </div>
+
+        <div class="dialog-body">
+          <label for="rankName">Rank name</label>
+          <input class="field" id="rankName" type="text" maxlength="80" required placeholder="e.g. Baby Turtle" />
+
+          <label for="rankMinScore">Minimum score</label>
+          <input class="field" id="rankMinScore" type="number" min="0" max="99999" step="1" required placeholder="e.g. 20" />
+
+          <label for="rankDescription">Description</label>
+          <textarea class="field" id="rankDescription" maxlength="500" placeholder="Describe this rank"></textarea>
+
+          <label>Icon image (PNG recommended)</label>
+          <div class="dropzone" id="rankDropzone">
+            <span class="dz-icon"><span class="fi fi-ts-add-image"></span></span>
+            <span class="dz-title">Drag & drop an image, or click to browse</span>
+            <span class="dz-hint">PNG, JPG, or WebP · up to 2MB</span>
+            <img id="rankPreview" class="dz-preview" alt="" hidden />
+          </div>
+          <input type="file" id="rankImageInput" accept="image/png,image/jpeg,image/webp" hidden />
+
+          <p class="error" id="rankError" role="alert"></p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="secondary" id="rankCancel">Cancel</button>
+          <button type="submit" class="save">Save rank</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+</div>

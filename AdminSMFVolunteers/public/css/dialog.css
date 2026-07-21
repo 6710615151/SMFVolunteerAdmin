@@ -1,0 +1,6 @@
+/* dialog.css
+   เดิมไฟล์นี้ตั้ง width/height ตายตัวให้ #groupDialog (ตัว overlay ชั้นนอก)
+   ซึ่งชนกับ .group-modal ใน group.css (ที่เป็นคนคุม position/centering จริง)
+   ทำให้ dialog "Create group" หลุดไปมุมซ้ายบนและถูกตัดขอบ
+   สไตล์ของ dialog ทั้งหมดถูกย้ายไปรวมไว้ที่ .group-modal* ใน group.css
+   (ซึ่งเป็น pattern กลางที่ dialog อื่น ๆ ควรเลียนแบบ) จึงไม่ต้องมีกฎซ้ำในไฟล์นี้ */

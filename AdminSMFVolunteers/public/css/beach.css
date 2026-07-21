@@ -1,0 +1,288 @@
+#beach-page {
+
+  position: relative;
+  height: 100%;
+  max-height: 700px;
+  background: var(--grad-page);
+
+}
+
+.beach-page {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-surface);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  color: var(--c-text);
+  font-family: "Segoe UI", sans-serif;
+  border-radius: 22px;
+}
+
+#beach-page .market-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+#beach-page h1 {
+  margin: 0;
+  color: var(--c-text);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 850;
+  letter-spacing: -0.06em;
+}
+
+#beach-page h1 span {
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+#beach-page .sub {
+  max-width: 46ch;
+  color: var(--c-text-muted);
+  font-size: 0.9rem;
+}
+
+/* ── Layout: bank (top) + grid (bottom) ────────────────────
+   เดิมเป็น flex row (bank ซ้าย / grid ขวา) ตอนนี้เปลี่ยนเป็น column
+   ตามที่ขอ: bank อยู่บน, schedule อยู่ล่าง และขยายเต็มพื้นที่ที่เหลือ */
+#beach-page .beach-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  margin-top: 24px;
+}
+
+#beach-page .beach-bank {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 260px;
+  flex: 0 0 auto;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  box-shadow: 0 8px 20px var(--c-shadow);
+  min-height: 0;
+}
+
+#beach-page .beach-bank h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--c-text);
+}
+
+.beach-bank-hint {
+  margin: 0 0 14px;
+  color: var(--c-text-muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.beach-add {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.beach-add input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  font-size: 0.82rem;
+}
+
+.beach-add button {
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  background: var(--grad-primary);
+}
+
+.beach-search {
+  width: 100%;
+  padding: 9px 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 10px;
+  font-size: 0.82rem;
+}
+
+.beach-bank-list {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: start;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.beach-loading {
+  color: var(--c-text-soft);
+  font-size: 0.82rem;
+}
+
+/* Chip = one location, used both in the bank and inside schedule cells */
+.beach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--c-green-50);
+  color: var(--c-green-700);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: grab;
+  user-select: none;
+  border: 1px solid var(--c-green-100);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.beach-chip:active { cursor: grabbing; }
+
+.beach-chip.dragging { opacity: 0.35; }
+
+.beach-chip .chip-remove {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(21, 128, 61, 0.14);
+  color: inherit;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ── Weekly grid ────────────────────────────────────────── */
+#beach-page .beach-grid-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border-radius: 18px;
+  background: var(--c-surface-alt);
+  border: 1px solid var(--c-border);
+  padding: 4px;
+}
+.beach-grid-wrap{
+    overflow:auto;
+    min-width:0;
+}
+
+.beach-grid {
+  display: grid;
+  grid-template-columns: 90px repeat(7, 200px);
+  width: max-content;;
+  gap: 16px;
+}
+
+.beach-grid-head,
+.beach-grid-session-label,
+.beach-cell {
+  border-radius: 14px;
+}
+
+.beach-grid-head {
+  padding: 12px 10px;
+  text-align: center;
+  color: var(--c-text);
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  background: var(--c-surface);
+}
+
+.beach-grid-head.corner { background: transparent; }
+
+.beach-grid-session-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 4px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-align: center;
+  background: var(--grad-primary);
+}
+
+.beach-grid-session-label small {
+  font-weight: 500;
+  font-size: 0.65rem;
+  opacity: 0.85;
+}
+
+.beach-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 92px;
+  padding: 10px;
+  background: var(--c-surface);
+  border: 2px dashed transparent;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.beach-cell .beach-cell-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.beach-cell .beach-cell-empty {
+  align-self: center;
+  margin: auto;
+  color: var(--c-text-soft);
+  font-size: 0.72rem;
+}
+
+.beach-cell.drag-over {
+  background: var(--c-blue-50);
+  border-color: var(--c-blue-500);
+}
+
+.beach-cell-clear {
+  align-self: flex-end;
+  border: 0;
+  background: transparent;
+  color: var(--c-text-soft);
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+@media (max-width: 1024px) {
+  #beach-page .beach-bank { max-height: 220px; }
+}
+

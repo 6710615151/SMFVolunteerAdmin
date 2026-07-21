@@ -1,0 +1,17 @@
+{
+  "name": "smf-volunteers",
+  "version": "1.0.0",
+  "description": "MAIKHAO Foundation — Volunteer App (SMF Volunteers)",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "serve": "npx serve .",
+    "bump-version": "powershell -ExecutionPolicy Bypass -File scripts/bump-sw-version.ps1",
+    "predeploy": "npm run bump-version",
+    "deploy": "firebase deploy --only hosting,database && powershell -ExecutionPolicy Bypass -File scripts/push-version.ps1",
+    "deploy:version": "powershell -ExecutionPolicy Bypass -File scripts/push-version.ps1"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.3"
+  }
+}

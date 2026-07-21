@@ -1,0 +1,94 @@
+:root {
+  /* White */
+  --color-bg: #FFFFFF;
+  --color-bg-secondary: #F8FAFC;
+  --color-surface: #FFFFFF;
+
+  /* Green */
+  --color-primary: #22C55E;
+  --color-primary-hover: #16A34A;
+  --color-primary-light: #DCFCE7;
+  --color-primary-soft: #F0FDF4;
+  --color-primary-light-rgb: rgba(34, 197, 94, 0.12);
+  --color-accent: #4ADE80;
+  --color-accent-mint: #86EFAC;
+  --color-accent-dark: #16A34A;
+
+  /* Blue */
+  --color-secondary: #38BDF8;
+  --color-secondary-hover: #0EA5E9;
+  --color-secondary-soft: #E0F2FE;
+  --color-accent-sky: #7DD3FC;
+  --color-accent-ocean: #38BDF8;
+  --color-accent-cyan: #67E8F9;
+
+  /* Text */
+  --color-heading: #0F172A;
+  --color-body: #475569;
+  --color-caption: #64748B;
+  --color-disabled: #CBD5E1;
+  --color-border: #E2E8F0;
+
+  /* Semantic */
+  --color-success: #22C55E;
+  --color-info: #38BDF8;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-danger-light: rgba(239, 68, 68, 0.1);
+
+  /* Glass */
+  --color-glass: rgba(255, 255, 255, 0.72);
+  --color-glass-border: rgba(255, 255, 255, 0.35);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #22C55E, #4ADE80);
+  --gradient-ocean: linear-gradient(135deg, #0EA5E9, #38BDF8);
+  --gradient-nature: linear-gradient(135deg, #22C55E, #38BDF8);
+  --gradient-surface: linear-gradient(180deg, #FFFFFF, #F8FAFC);
+  --gradient-hero: linear-gradient(135deg, #F0FDF4, #E0F2FE);
+  --gradient-ocean-deep: linear-gradient(180deg, rgba(15, 23, 42, 0.15) 0%, rgba(15, 23, 42, 0.4) 40%, rgba(15, 23, 42, 0.75) 85%, rgba(15, 23, 42, 0.9) 100%);
+
+  --radius-button: 16px;
+  --radius-input: 18px;
+  --radius-card: 24px;
+  --radius-modal: 30px;
+  --radius-sheet: 32px;
+  --radius-image: 20px;
+  --radius-avatar: 50%;
+  --radius-sm: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 8px 24px rgba(15, 23, 42, 0.05);
+  --shadow-xl: 0 16px 40px rgba(15, 23, 42, 0.08);
+  --shadow-2xl: 0 24px 60px rgba(15, 23, 42, 0.10);
+  --shadow-glass: 0 8px 32px rgba(15, 23, 42, 0.06);
+  --shadow-premium: 0 12px 48px rgba(15, 23, 42, 0.08);
+
+  --font-display: "Inter", "Noto Sans Thai", sans-serif;
+  --font-body: "Inter", "Noto Sans Thai", sans-serif;
+
+  --nav-height: 72px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --max-width: 430px;
+
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:lang(th) {
+  --font-display: "Noto Sans Thai", "Inter", sans-serif;
+  --font-body: "Noto Sans Thai", "Inter", sans-serif;
+}
+
+:lang(zh), :lang(zh-CN) {
+  --font-display: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+:lang(ja) {
+  --font-display: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
